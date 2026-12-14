@@ -12,7 +12,12 @@
 const AIRTABLE_BASE_ID = 'appNanl519U2oUx2n';
 const AIRTABLE_TABLE_ID = 'tbl8r8lS3hbRNE01w';
 const NOTIFY_TO = 'dsbriceno42008@gmail.com';
-const ALLOWED_SOURCES = ['nav', 'hero', 'real-problem', 'final-cta', 'direct'];
+// Keep in step with the list in js/free-audit.js and the Source single-select
+// options in Airtable (an unlisted source is saved as 'direct').
+const ALLOWED_SOURCES = [
+  'nav', 'hero', 'what-i-do', 'real-problem', 'projects',
+  'process-step1', 'final-cta', 'footer-quicklinks', 'direct',
+];
 
 const MAX_FIELD_LENGTH = 500;
 const MAX_EMAIL_LENGTH = 254;
@@ -105,21 +110,30 @@ module.exports = async function handler(req, res) {
   if (website) fields.Website = website;
   if (phone) fields.Phone = phone;
 
+  const saveRecord = recordFields =>
+    fetch(`https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${AIRTABLE_TABLE_ID}`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ fields: recordFields, typecast: true }),
+    });
+
   try {
-    const airtableRes = await fetch(
-      `https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${AIRTABLE_TABLE_ID}`,
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ fields: fields, typecast: true }),
-      }
-    );
+    let airtableRes = await saveRecord(fields);
+    let errText = airtableRes.ok ? '' : await airtableRes.text();
+
+    // typecast adds a missing Source option by itself. If Airtable still
+    // refuses the option, save the request as 'direct' rather than lose it;
+    // the notification email below keeps the real source.
+    if (!airtableRes.ok && source !== 'direct' && errText.includes('INVALID_MULTIPLE_CHOICE_OPTIONS')) {
+      console.error(`Airtable refused Source "${source}", saving as "direct":`, errText);
+      airtableRes = await saveRecord(Object.assign({}, fields, { Source: 'direct' }));
+      errText = airtableRes.ok ? '' : await airtableRes.text();
+    }
 
     if (!airtableRes.ok) {
-      const errText = await airtableRes.text();
       console.error('Airtable create record failed:', airtableRes.status, errText);
       return res.status(502).json({ error: 'Failed to save audit request' });
     }

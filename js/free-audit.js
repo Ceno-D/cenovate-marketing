@@ -26,7 +26,12 @@
   function getSource() {
     var params = new URLSearchParams(window.location.search);
     var src = params.get('src');
-    var allowed = ['nav', 'hero', 'real-problem', 'final-cta'];
+    // One entry per ?src= value the homepage links send. Keep in step with
+    // ALLOWED_SOURCES in api/audit-request.js and the Source options in Airtable.
+    var allowed = [
+      'nav', 'hero', 'what-i-do', 'real-problem', 'projects',
+      'process-step1', 'final-cta', 'footer-quicklinks',
+    ];
     return allowed.indexOf(src) !== -1 ? src : 'direct';
   }
 
