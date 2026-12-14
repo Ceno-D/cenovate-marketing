@@ -1,0 +1,1601 @@
+/* =====================================================================
+   Cenovate brand layer (2026-12)
+   Type and gradient system modeled on keanuvisuals.com, in Cenovate's own
+   colors: tall condensed uppercase headlines (Big Shoulders), an italic
+   serif second line (Instrument Serif), Inter Tight for everything else,
+   and a silver-to-lime sweep across the big type.
+
+   Loads after styles.css and before motion.css. It wins by load order and
+   matching specificity, so styles.css stays the base. The only !important
+   rules are the reduced-motion kill switch at the bottom.
+   Every looping effect here runs on its own when JS is off; motion.js adds
+   .js-motion to <html> and then pauses loops that are off screen.
+   ===================================================================== */
+
+@property --bm-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  --font-display: 'Big Shoulders', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+  --font-body: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Keanu-style sweep: pale silver at both ends, brand lime through the middle */
+  --grad-on-dark: linear-gradient(120deg, #eef0e2 0%, #eef0e2 10%, #e1e7b0 30%, #c5d553 50%, #e1e7b0 70%, #eef0e2 90%, #eef0e2 100%);
+  /* same idea on cream: ink at both ends, olive through the middle */
+  --grad-on-light: linear-gradient(120deg, #16180c 0%, #16180c 14%, #3b4518 34%, #6c7d27 50%, #3b4518 66%, #16180c 86%, #16180c 100%);
+  --lime-fill: linear-gradient(135deg, #dfe789 0%, #c4d64c 42%, #a9bd36 100%);
+  --lime-sheen: linear-gradient(100deg, #a3b833 0%, #bcd044 28%, #eef3b4 50%, #bcd044 72%, #a3b833 100%);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Playfair Display is gone; the few inline accent words left (skill cards)
+   pick up the new serif. */
+.accent-word {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* ===================== Headline system ===================== */
+.hero-headline,
+.section-title-dark,
+.section-title-light,
+.rp-headline,
+.startup-headline,
+.final-cta-headline,
+.systems-title,
+.ap-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.004em;
+  line-height: 0.93;
+  --title-grad: var(--grad-on-dark);
+  --serif-color: var(--color-green);
+}
+
+/* cream / tint sections */
+.section-title-dark,
+.startup-headline,
+.audit-panel-light .ap-title {
+  --title-grad: var(--grad-on-light);
+  --serif-color: var(--color-green-deep);
+}
+
+/* Line one: the big condensed caps, filled with the sweep */
+.t-main,
+.hh-main {
+  display: block;
+  background-image: var(--title-grad);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Line two: italic serif in a single brand color, same as Keanu's orange
+   second line. Sized off the headline so every section keeps the ratio. */
+.t-serif,
+.hh-serif {
+  display: block;
+  margin-top: 0.12em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.56em;
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  text-transform: none;
+  color: var(--serif-color);
+}
+
+/* motion.js splits words for the rise-in. background-clip:text does not
+   survive transformed children, so each word carries the gradient itself,
+   sized to the whole line and offset to its own spot (JS sets the offset).
+   Without the offset it still falls back to a per-word fill, never blank. */
+.is-split .t-main {
+  background-image: none;
+}
+.is-split .t-main .wr-inner {
+  background-image: var(--title-grad);
+  background-size: var(--gw, 100%) var(--gh, 100%);
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* tall caps need headroom inside the clipped word boxes */
+.t-main .wr-word {
+  padding-top: 0.07em;
+  margin-top: -0.07em;
+}
+
+/* --- sizes --- */
+.section-title-dark,
+.section-title-light,
+.rp-headline,
+.final-cta-headline {
+  font-size: clamp(2.75rem, 6.4vw, 5.75rem);
+  margin-bottom: 24px;
+}
+
+.startup-headline {
+  font-size: clamp(2.6rem, 4.8vw, 4.6rem);
+  margin-bottom: 28px;
+}
+
+/* --- section header rhythm: eyebrow, title, subhead, same in every section --- */
+.section-header,
+.projects .section-header,
+.process-section .section-header,
+.mission-section .section-header,
+.skills-section .section-header {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 64px;
+  text-align: center;
+}
+
+.section-subhead-dark,
+.process-subhead,
+.section-header > p:not(.eyebrow) {
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.real-problem-inner {
+  max-width: 1040px;
+}
+.rp-headline {
+  margin-bottom: 30px;
+}
+.rp-body,
+.rp-closing {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.final-cta-content {
+  max-width: 1040px;
+}
+.final-cta-body,
+.final-cta-closer {
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.startup-copy {
+  max-width: 560px;
+}
+
+/* ===================== Eyebrow tags ===================== */
+/* Small pill with a glowing dot, the way Keanu labels each section. */
+.eyebrow,
+.real-problem .eyebrow,
+.projects .eyebrow,
+.startup-copy .eyebrow,
+.process-section .eyebrow,
+.mission-section .eyebrow,
+.final-cta-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 15px 8px 12px;
+  margin: 0 0 26px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-green-bright);
+  background: rgba(188, 208, 68, 0.08);
+  border: 1px solid rgba(188, 208, 68, 0.3);
+}
+.eyebrow::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+.eyebrow.eyebrow-dark {
+  color: var(--color-green-deep);
+  background: rgba(125, 143, 46, 0.08);
+  border-color: rgba(125, 143, 46, 0.32);
+}
+.eyebrow.eyebrow-dark::before {
+  box-shadow: 0 0 8px rgba(125, 143, 46, 0.6);
+}
+
+/* ===================== Hero ===================== */
+.hero-content {
+  max-width: 1080px;
+}
+
+.hero-headline {
+  font-size: clamp(3.1rem, min(8.6vw, 14vh), 8.6rem);
+  line-height: 0.9;
+  margin-bottom: 26px;
+  /* the gradient now lives on .hh-main; clear the old whole-headline fill */
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #ffffff;
+}
+
+.hh-main {
+  background-size: 230% 100%;
+  background-position: 0% 0;
+  animation: hh-drift 10s ease-in-out infinite alternate;
+}
+@keyframes hh-drift {
+  to { background-position: 100% 0; }
+}
+
+.hh-serif {
+  font-size: 0.5em;
+  margin-top: 0.14em;
+}
+
+.hero-headline .hero-accent::after {
+  background: var(--lime-sheen);
+  height: 0.06em;
+  bottom: 0.04em;
+  border-radius: 99px;
+  box-shadow: 0 0 18px rgba(188, 208, 68, 0.55);
+}
+
+.hero-subhead {
+  max-width: 600px;
+  font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hero-ctas {
+  align-items: center;
+  gap: 18px;
+}
+
+/* "See the Work" matches the mega button's height so the pair sits level */
+.hero-ctas .btn-outline {
+  min-height: 62px;
+  padding: 0 30px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #f2f5dc;
+  border-color: rgba(188, 208, 68, 0.45);
+  background: rgba(10, 12, 5, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ===================== Mega CTA: "Get My Free Marketing Audit" =====================
+   Replaces the old single shadow ring. Layers, back to front:
+     ::after halo   soft lime glow that breathes
+     .bm-ring x2    a double "lub-dub" sonar ring, timed to the heartbeat
+     .bm-face       the pill: beats (scale), a light sweeps across it, and a
+                    spark of light orbits its edge
+     .bm-arrow      dark badge whose arrow shoots out and back in on hover
+   The beat uses the standalone `scale` property so it never fights the
+   transform that GSAP (hero intro, magnetic hover) puts on the same parts. */
+.btn.btn-mega {
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #10120a;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.btn.btn-mega:hover {
+  background: transparent;
+  transform: translateY(-3px);
+}
+.btn.btn-mega:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 8px;
+}
+
+.btn-mega::after {
+  content: '';
+  position: absolute;
+  inset: -16px -22px;
+  z-index: -2;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgba(188, 208, 68, 0.55), rgba(188, 208, 68, 0));
+  filter: blur(12px);
+  opacity: 0.5;
+  pointer-events: none;
+  animation: bm-breathe 2.8s ease-in-out infinite;
+}
+
+.bm-ring {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  border: 1.5px solid rgba(212, 222, 107, 0.8);
+  opacity: 0;
+  pointer-events: none;
+  animation: bm-sonar 2.8s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+.bm-ring-2 {
+  animation-delay: 0.22s;
+  border-color: rgba(212, 222, 107, 0.5);
+}
+
+.bm-face {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 8px 8px 30px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--lime-fill);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.12),
+    0 14px 34px -12px rgba(188, 208, 68, 0.75);
+  animation: bm-beat 2.8s ease-in-out infinite;
+  transition: box-shadow 0.35s ease;
+}
+
+/* spark that travels around the pill's edge */
+.bm-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--bm-angle), rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, 0) 230deg, rgba(255, 255, 255, 0.95) 315deg, rgba(255, 255, 255, 0) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: bm-orbit 3.4s linear infinite;
+}
+
+.bm-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0.7) 50%, rgba(255, 255, 255, 0) 68%);
+  translate: -130% 0;
+  pointer-events: none;
+  animation: bm-shine 2.8s ease-in-out infinite;
+}
+
+.bm-label {
+  position: relative;
+  z-index: 1;
+  padding-top: 2px;
+  white-space: nowrap;
+}
+
+.bm-arrow {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #11130a;
+  color: var(--color-green);
+}
+.bm-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.btn-mega:hover .bm-face {
+  animation-play-state: paused;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.12),
+    0 18px 48px -10px rgba(188, 208, 68, 0.95);
+}
+.btn-mega:hover .bm-face::after {
+  animation-duration: 1.3s;
+}
+.btn-mega:hover .bm-ring {
+  animation-play-state: paused;
+  opacity: 0;
+}
+.btn-mega:hover .bm-arrow svg,
+.cta-pill:hover .cp-arrow svg {
+  animation: arrow-shoot 0.6s var(--ease-out);
+}
+
+@keyframes bm-beat {
+  0%   { scale: 1; }
+  7%   { scale: 1.045; }
+  14%  { scale: 0.995; }
+  21%  { scale: 1.028; }
+  32%, 100% { scale: 1; }
+}
+@keyframes bm-sonar {
+  0%   { inset: 0; opacity: 0.95; }
+  75%, 100% { inset: -18px -24px; opacity: 0; }
+}
+@keyframes bm-breathe {
+  0%, 100% { opacity: 0.35; scale: 0.94; }
+  12%      { opacity: 0.85; scale: 1.06; }
+  50%      { opacity: 0.5; scale: 1; }
+}
+@keyframes bm-orbit {
+  to { --bm-angle: 360deg; }
+}
+@keyframes bm-shine {
+  0%, 38%   { translate: -130% 0; }
+  70%, 100% { translate: 130% 0; }
+}
+@keyframes arrow-shoot {
+  0%   { translate: 0 0; }
+  45%  { translate: 150% 0; }
+  46%  { translate: -150% 0; }
+  100% { translate: 0 0; }
+}
+
+/* ===================== Secondary CTA pills (audit panels) ===================== */
+.cta-pill {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 7px 7px 7px 26px;
+  border-radius: 999px;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease;
+}
+.cta-pill:hover {
+  transform: translateY(-2px);
+}
+.cta-pill:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 5px;
+}
+.cta-pill .cp-label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+.cta-pill .cp-arrow {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.cta-pill .cp-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+.cta-pill .cp-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0) 70%);
+  translate: -130% 0;
+  pointer-events: none;
+  animation: cp-shine 4.6s ease-in-out infinite;
+}
+.cta-pill:hover .cp-shine {
+  animation-duration: 1.2s;
+}
+@keyframes cp-shine {
+  0%, 60%   { translate: -130% 0; }
+  85%, 100% { translate: 130% 0; }
+}
+
+.cta-pill-ink {
+  background: #16180c;
+  color: #fbfaf3;
+  box-shadow: 0 14px 30px -14px rgba(22, 24, 12, 0.6);
+}
+.cta-pill-ink .cp-arrow {
+  background: var(--color-green);
+  color: #16180c;
+}
+.cta-pill-ink:hover {
+  box-shadow: 0 18px 38px -14px rgba(22, 24, 12, 0.7), 0 0 0 4px rgba(188, 208, 68, 0.25);
+}
+
+.cta-pill-lime {
+  background: var(--lime-fill);
+  color: #10120a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 14px 34px -12px rgba(188, 208, 68, 0.6);
+}
+.cta-pill-lime .cp-arrow {
+  background: #11130a;
+  color: var(--color-green);
+}
+.cta-pill-lime .cp-shine {
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.7) 50%, rgba(255, 255, 255, 0) 70%);
+}
+.cta-pill-lime:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 18px 46px -10px rgba(188, 208, 68, 0.9);
+}
+
+/* ===================== Ticker: two counter-scrolling rows ===================== */
+.ticker-bar {
+  position: relative;
+  isolation: isolate;
+  padding: 26px 0 22px;
+  background:
+    radial-gradient(60% 140% at 50% 0%, rgba(188, 208, 68, 0.1), rgba(188, 208, 68, 0) 70%),
+    #050603;
+  border-top: 1px solid rgba(188, 208, 68, 0.2);
+  border-bottom: 1px solid rgba(188, 208, 68, 0.2);
+}
+
+.tk-row {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.tk-row + .tk-row {
+  margin-top: 12px;
+}
+
+.tk-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.tk-row-1 .tk-track {
+  animation: tk-left 44s linear infinite;
+}
+.tk-row-2 .tk-track {
+  animation: tk-right 54s linear infinite;
+}
+/* motion.js takes the rows over (scroll-velocity speed) and adds .tk-js */
+.ticker-bar.tk-js .tk-track {
+  animation: none;
+}
+
+.tk-set {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tk-row-1 .tk-item {
+  padding: 0 30px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.7vw, 54px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  background-image: var(--grad-on-dark);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tk-row-1 .tk-item.tk-outline {
+  background-image: none;
+  -webkit-text-stroke: 1.2px rgba(212, 222, 107, 0.85);
+}
+.tk-star {
+  flex: 0 0 auto;
+  font-size: clamp(16px, 1.8vw, 24px);
+  line-height: 1;
+  color: var(--color-green);
+  text-shadow: 0 0 14px rgba(188, 208, 68, 0.8);
+}
+
+.tk-row-2 .tk-item {
+  padding: 0 24px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(19px, 1.9vw, 27px);
+  line-height: 1.2;
+  color: rgba(251, 250, 243, 0.7);
+}
+.tk-dot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-green);
+  box-shadow: 0 0 10px rgba(188, 208, 68, 0.9);
+}
+
+@keyframes tk-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes tk-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* ===================== Audit panels (shared) ===================== */
+.audit-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 76px);
+  max-width: 1200px;
+  margin: 80px auto 0;
+  padding: clamp(32px, 4.6vw, 68px);
+  border-radius: 30px;
+  text-align: left;
+}
+
+.ap-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.ap-title {
+  font-size: clamp(2.5rem, 4.4vw, 4.1rem);
+  margin-bottom: 20px;
+}
+.ap-title .t-serif {
+  font-size: 0.6em;
+}
+
+.ap-sub {
+  max-width: 440px;
+  margin-bottom: 32px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* --- A: light, "Find Out What's Costing You Customers." --- */
+.audit-panel-light {
+  background:
+    radial-gradient(60% 70% at 100% 0%, rgba(188, 208, 68, 0.22), rgba(188, 208, 68, 0) 70%),
+    radial-gradient(50% 60% at 0% 100%, rgba(125, 143, 46, 0.1), rgba(125, 143, 46, 0) 70%),
+    #ffffff;
+  border: 1px solid rgba(22, 24, 12, 0.07);
+  box-shadow: 0 34px 80px -36px rgba(22, 24, 12, 0.32);
+}
+.audit-panel-light .ap-sub {
+  color: var(--color-ink-muted);
+}
+
+.ap-scan {
+  position: relative;
+  z-index: 1;
+  padding: 22px;
+  border-radius: 22px;
+  background: #f5f6ec;
+  border: 1px solid rgba(22, 24, 12, 0.06);
+}
+.ap-scan-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 4px 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+.ap-scan-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-green);
+  animation: ap-ping 1.8s ease-out infinite;
+}
+@keyframes ap-ping {
+  0%   { box-shadow: 0 0 0 0 rgba(188, 208, 68, 0.7); }
+  80%, 100% { box-shadow: 0 0 0 9px rgba(188, 208, 68, 0); }
+}
+
+.ap-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.ap-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 84px 26px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px 14px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(22, 24, 12, 0.05);
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.ap-row.is-scanning {
+  background: #fbfde9;
+  border-color: rgba(188, 208, 68, 0.6);
+  box-shadow: 0 8px 22px -14px rgba(125, 143, 46, 0.6);
+}
+.ap-num {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-green-deep);
+  transition: color 0.35s ease;
+}
+.js-motion .ap-row:not(.is-done):not(.is-scanning) .ap-num {
+  color: rgba(22, 24, 12, 0.22);
+}
+.ap-text strong {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+.ap-text span {
+  display: block;
+  margin-top: 3px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+.ap-bar {
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(22, 24, 12, 0.08);
+}
+.ap-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7d8f2e, #bcd044);
+  transform-origin: left center;
+}
+.ap-check {
+  width: 26px;
+  height: 26px;
+  color: var(--color-green);
+}
+.ap-check svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- B: dark, "See How Your Business Stacks Up." --- */
+.audit-panel-dark {
+  background: #0a0c05;
+  border: 1px solid rgba(188, 208, 68, 0.18);
+  box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.audit-panel-dark .ap-sub {
+  color: rgba(255, 255, 255, 0.72);
+}
+.ap-aurora {
+  position: absolute;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(32% 40% at 18% 22%, rgba(188, 208, 68, 0.3), rgba(188, 208, 68, 0) 70%),
+    radial-gradient(30% 42% at 84% 78%, rgba(125, 143, 46, 0.42), rgba(125, 143, 46, 0) 70%),
+    radial-gradient(24% 30% at 70% 18%, rgba(212, 222, 107, 0.14), rgba(212, 222, 107, 0) 70%);
+  animation: ap-drift 18s ease-in-out infinite alternate;
+}
+@keyframes ap-drift {
+  0%   { translate: 0 0; rotate: 0deg; }
+  100% { translate: 4% -3%; rotate: 8deg; }
+}
+
+.ap-report {
+  position: relative;
+  z-index: 1;
+  padding: 26px 30px;
+  perspective: 1400px;
+}
+.ap-report-window {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  transform: rotateY(-10deg) rotateX(5deg) rotateZ(0.6deg);
+  transform-origin: 50% 50%;
+  box-shadow:
+    0 50px 90px -40px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(188, 208, 68, 0.3),
+    0 0 70px -14px rgba(188, 208, 68, 0.35);
+}
+.ap-report-chrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #f0f1e8;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #6b6e58;
+}
+.ap-report-chrome i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d6d8c4;
+}
+.ap-report-chrome i:first-child {
+  background: var(--color-green);
+}
+.ap-report-chrome span {
+  margin-left: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ap-report-body {
+  position: relative;
+}
+.ap-report-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ap-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -90px;
+  height: 90px;
+  background: linear-gradient(180deg, rgba(188, 208, 68, 0) 0%, rgba(188, 208, 68, 0.18) 80%, rgba(188, 208, 68, 0.95) 100%);
+  box-shadow: 0 2px 14px rgba(188, 208, 68, 0.7);
+  pointer-events: none;
+  animation: ap-scan 4.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes ap-scan {
+  0%   { top: -90px; opacity: 0; }
+  8%   { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.ap-callout {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px 7px 7px;
+  border-radius: 999px;
+  background: rgba(12, 14, 7, 0.88);
+  border: 1px solid rgba(188, 208, 68, 0.4);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  white-space: nowrap;
+  animation: ap-float 5s ease-in-out infinite;
+}
+.ap-callout b {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-green);
+  color: #10120a;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+}
+.ap-callout-1 { top: 17%; left: 0; }
+.ap-callout-2 { top: 47%; right: 0; animation-delay: -1.6s; }
+.ap-callout-3 { bottom: 13%; left: 6%; animation-delay: -3.2s; }
+@keyframes ap-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -6px; }
+}
+
+/* ===================== Systems band: "They're running systems." ===================== */
+.systems-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(52px, 6vw, 92px) clamp(22px, 5vw, 72px) clamp(46px, 5vw, 78px);
+  border-radius: 32px;
+  background: #0a0c05;
+  color: #ffffff;
+  text-align: center;
+  box-shadow: 0 44px 90px -44px rgba(22, 24, 12, 0.7);
+}
+.systems-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 62% at 10% 0%, rgba(188, 208, 68, 0.3), rgba(188, 208, 68, 0) 70%),
+    radial-gradient(42% 58% at 94% 100%, rgba(125, 143, 46, 0.45), rgba(125, 143, 46, 0) 70%),
+    radial-gradient(30% 40% at 62% 42%, rgba(212, 222, 107, 0.07), rgba(212, 222, 107, 0) 70%);
+}
+/* faint grid, fading out toward the edges */
+.systems-aurora::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 45%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(70% 70% at 50% 45%, #000 0%, transparent 100%);
+}
+
+.systems-title {
+  max-width: 980px;
+  margin: 0 auto 60px;
+  font-size: clamp(2.3rem, 4.9vw, 4.6rem);
+}
+.systems-title .t-serif {
+  font-size: 0.66em;
+  color: rgba(251, 250, 243, 0.86);
+}
+
+/* "ads": struck through with a lime slash */
+.st-strike {
+  position: relative;
+  white-space: nowrap;
+}
+.st-strike::after {
+  content: '';
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: 46%;
+  height: 0.085em;
+  border-radius: 99px;
+  background: var(--color-green);
+  box-shadow: 0 0 18px rgba(188, 208, 68, 0.75);
+  rotate: -5deg;
+  transform-origin: left center;
+}
+.js-motion .st-strike::after {
+  scale: 0 1;
+  transition: scale 0.75s var(--ease-out);
+}
+.js-motion .systems-band.is-struck .st-strike::after {
+  scale: 1 1;
+}
+
+/* "systems": lime sheen that slides across */
+.st-glow,
+.is-split .st-glow .wr-inner {
+  background-image: var(--lime-sheen);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: st-sheen 5s linear infinite;
+}
+.is-split .st-glow {
+  background-image: none;
+  animation: none;
+}
+@keyframes st-sheen {
+  from { background-position: 100% 0; }
+  to   { background-position: -120% 0; }
+}
+
+.systems-flow-wrap {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.systems-flow {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.sf-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 8px;
+  text-align: center;
+}
+.sf-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: #12150a;
+  border: 1px solid rgba(188, 208, 68, 0.5);
+  color: var(--color-green);
+  box-shadow: 0 0 0 6px rgba(188, 208, 68, 0.06), 0 0 28px -6px rgba(188, 208, 68, 0.6);
+  transition: opacity 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease, background 0.45s ease, color 0.45s ease;
+}
+.sf-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.sf-end .sf-icon {
+  background: var(--color-green);
+  color: #10120a;
+  border-color: var(--color-green);
+}
+.sf-icon::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 222, 107, 0.9);
+  opacity: 0;
+  pointer-events: none;
+}
+.sf-node.is-ping .sf-icon::after {
+  animation: sf-ping 0.9s var(--ease-out);
+}
+@keyframes sf-ping {
+  0%   { opacity: 0.95; scale: 1; }
+  100% { opacity: 0; scale: 1.7; }
+}
+.sf-title {
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: opacity 0.45s ease;
+}
+.sf-sub {
+  max-width: 160px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.62);
+  transition: opacity 0.45s ease;
+}
+
+/* the track runs from the first icon's center to the last one's */
+.sf-line {
+  position: absolute;
+  top: 31px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(188, 208, 68, 0.16);
+}
+.sf-line-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7d8f2e, #bcd044 60%, #e6ed9e);
+  box-shadow: 0 0 12px rgba(188, 208, 68, 0.6);
+  transform-origin: left center;
+  transform: scaleX(var(--fill, 1));
+}
+.sf-pulse {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--p, 1) * 100%);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #f4f7d0;
+  box-shadow: 0 0 0 4px rgba(188, 208, 68, 0.25), 0 0 22px 6px rgba(188, 208, 68, 0.8);
+  opacity: 0;
+}
+
+/* JS-driven state: nodes wait dimmed until the pulse reaches them */
+.js-motion .systems-flow-wrap .sf-pulse {
+  opacity: 1;
+}
+.js-motion .sf-node:not(.is-on) .sf-icon {
+  opacity: 0.4;
+  border-color: rgba(188, 208, 68, 0.2);
+  box-shadow: none;
+}
+.js-motion .sf-node.sf-end:not(.is-on) .sf-icon {
+  background: #12150a;
+  color: var(--color-green);
+}
+.js-motion .sf-node:not(.is-on) .sf-title,
+.js-motion .sf-node:not(.is-on) .sf-sub {
+  opacity: 0.4;
+}
+
+/* ===================== Even card alignment ===================== */
+/* The three service cards share row tracks, so every label, title and body
+   starts at the same height no matter how long the copy above it runs. */
+@supports (grid-template-rows: subgrid) {
+  .service-cards-primary {
+    grid-template-rows: repeat(4, auto);
+    row-gap: 0;
+  }
+  .service-card-primary {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    align-content: start;
+  }
+}
+
+/* Secondary service grid: titles line up across each row even when one
+   item's description runs a line longer than its neighbour's. */
+.service-grid-text {
+  align-self: flex-start;
+}
+.service-grid-item .grid-icon {
+  align-self: center;
+}
+
+/* Process: one grid instead of two free-floating columns, so all four cards
+   share the same height and the two columns' tops and bottoms line up. */
+@media (min-width: 901px) {
+  .process-hub {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) auto minmax(0, 340px);
+    grid-template-rows: 1fr 1fr;
+    column-gap: 36px;
+    row-gap: 28px;
+    justify-content: center;
+    align-items: stretch;
+  }
+  .process-col {
+    display: contents;
+  }
+  .process-col-left .process-card {
+    grid-column: 1;
+  }
+  .process-col-right .process-card {
+    grid-column: 3;
+  }
+  .process-col .process-card:first-child {
+    grid-row: 1;
+  }
+  .process-col .process-card:last-child {
+    grid-row: 2;
+  }
+  .process-center {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+}
+
+/* ===================== Card titles + leftover serif accents ===================== */
+.service-card-primary h3,
+.process-card h3,
+.timeline-content h3,
+.skill-card h3,
+.service-grid-text h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.98;
+}
+.service-card-primary h3 {
+  font-size: 30px;
+}
+.process-card h3,
+.timeline-content h3 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+.skill-card h3 {
+  font-size: clamp(30px, 3vw, 38px);
+}
+.service-grid-text h4 {
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+/* serif accent words inside an uppercase title stay in normal case */
+.skill-card h3 .accent-word,
+.skill-accent-green,
+.skill-accent-lightgreen {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-size: 1.06em;
+}
+.process-label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 17px;
+}
+
+/* ===================== GSAP owns transform on revealed elements ===================== */
+/* animations.js slides these in with inline transforms. A CSS transition on
+   transform made every ScrollTrigger refresh read a half-finished value as the
+   resting place, so hero buttons, service cards, site shots and process cards
+   came to rest 18-40px off their spot. With JS motion on, transform and
+   opacity (both tweened by GSAP) stay out of their transitions, and the hover
+   lift moves to the separate `translate` property, which stacks with GSAP's
+   transform instead of being overridden by it. */
+.js-motion .btn,
+.js-motion .service-card-primary,
+.js-motion .site-shot,
+.js-motion .process-card {
+  transition-property: background, border-color, box-shadow, color, translate;
+  transition-duration: 0.25s;
+  transition-timing-function: var(--ease-out);
+}
+.js-motion .btn-primary:hover,
+.js-motion .btn-outline:hover,
+.js-motion .btn.btn-mega:hover,
+.js-motion .site-shot:hover,
+.js-motion .process-card:hover {
+  transform: none;
+  translate: 0 -3px;
+}
+.js-motion .service-card-primary:hover {
+  transform: none;
+  translate: 0 -4px;
+}
+@media (max-width: 900px) {
+  .js-motion .service-card-primary:hover {
+    translate: none;
+  }
+}
+
+/* ===================== One side gutter per breakpoint ===================== */
+/* Sections came with 48px, 40px, 24px or 20px side padding, so on phones card
+   edges jumped in and out from one section to the next. */
+@media (max-width: 900px) {
+  .what-i-do,
+  .real-problem,
+  .projects,
+  .startup-section,
+  .skills-section,
+  .process-section,
+  .mission-section,
+  .final-cta-section {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+@media (max-width: 600px) {
+  /* "Marketing&nbsp;Retainer" is one unbreakable run; at the 2.6rem floor it
+     was 5px wider than a 375px phone's column. */
+  .startup-headline {
+    font-size: clamp(2.1rem, 10vw, 2.6rem);
+  }
+  .what-i-do,
+  .real-problem,
+  .projects,
+  .startup-section,
+  .skills-section,
+  .process-section,
+  .mission-section,
+  .final-cta-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* ===================== Off-screen loops pause (JS on) ===================== */
+.js-motion .btn-mega:not(.is-live)::after,
+.js-motion .btn-mega:not(.is-live) .bm-ring,
+.js-motion .btn-mega:not(.is-live) .bm-face,
+.js-motion .btn-mega:not(.is-live) .bm-face::after,
+.js-motion .btn-mega:not(.is-live) .bm-shine,
+.js-motion .cta-pill:not(.is-live) .cp-shine,
+.js-motion .audit-panel:not(.is-live) .ap-aurora,
+.js-motion .audit-panel:not(.is-live) .ap-scanline,
+.js-motion .audit-panel:not(.is-live) .ap-callout,
+.js-motion .audit-panel:not(.is-live) .ap-scan-dot,
+.js-motion .systems-band:not(.is-live) .st-glow,
+.js-motion .systems-band:not(.is-live) .st-glow .wr-inner,
+.js-motion .hero:not(.is-live) .hh-main {
+  animation-play-state: paused;
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 960px) {
+  .audit-panel {
+    grid-template-columns: 1fr;
+    margin-top: 64px;
+  }
+  .ap-sub {
+    max-width: 560px;
+  }
+  .ap-report {
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .ap-report-window {
+    transform: rotateY(-6deg) rotateX(4deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .systems-title {
+    margin-bottom: 44px;
+  }
+  .systems-flow-wrap {
+    max-width: 420px;
+  }
+  .systems-flow {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .sf-node {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: center;
+    padding: 0;
+    text-align: left;
+  }
+  .sf-icon {
+    grid-row: span 2;
+    width: 56px;
+    height: 56px;
+    margin: 0;
+  }
+  .sf-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+  .sf-title {
+    align-self: end;
+    margin-bottom: 4px;
+    font-size: 21px;
+  }
+  .sf-sub {
+    align-self: start;
+    max-width: none;
+  }
+  .sf-line {
+    top: 28px;
+    bottom: 28px;
+    left: 27px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+  .sf-line-fill {
+    background: linear-gradient(180deg, #7d8f2e, #bcd044 60%, #e6ed9e);
+    transform-origin: center top;
+    transform: scaleY(var(--fill, 1));
+  }
+  .sf-pulse {
+    top: calc(var(--p, 1) * 100%);
+    left: 50%;
+    margin: -6px 0 0 -6px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section-header,
+  .projects .section-header,
+  .process-section .section-header,
+  .mission-section .section-header,
+  .skills-section .section-header {
+    margin-bottom: 48px;
+  }
+  .section-subhead-dark,
+  .process-subhead,
+  .section-header > p:not(.eyebrow) {
+    font-size: 16.5px;
+  }
+  .eyebrow,
+  .real-problem .eyebrow,
+  .projects .eyebrow,
+  .startup-copy .eyebrow,
+  .process-section .eyebrow,
+  .mission-section .eyebrow,
+  .final-cta-eyebrow {
+    margin-bottom: 20px;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .btn.btn-mega {
+    font-size: 18px;
+  }
+  .bm-face {
+    gap: 12px;
+    padding: 7px 7px 7px 22px;
+  }
+  .bm-arrow {
+    width: 42px;
+    height: 42px;
+  }
+  .hero-ctas .btn-outline {
+    min-height: 56px;
+  }
+
+  .ticker-bar {
+    padding: 18px 0 16px;
+  }
+  .tk-row-1 .tk-item {
+    padding: 0 18px;
+  }
+  .tk-row-2 .tk-item {
+    padding: 0 16px;
+  }
+
+  .audit-panel {
+    margin-top: 52px;
+    padding: 28px 20px 24px;
+    border-radius: 24px;
+  }
+  .ap-sub {
+    font-size: 16px;
+  }
+  .cta-pill {
+    font-size: 15px;
+    padding-left: 22px;
+  }
+  .ap-scan {
+    padding: 14px;
+  }
+  .ap-row {
+    grid-template-columns: 26px minmax(0, 1fr) 24px;
+    gap: 6px 12px;
+    padding: 12px;
+  }
+  .ap-bar {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .ap-check {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    width: 24px;
+    height: 24px;
+  }
+  .ap-num {
+    grid-row: 1 / span 2;
+    font-size: 20px;
+  }
+  .ap-report {
+    padding: 18px 6px 22px;
+  }
+  .ap-report-window {
+    transform: none;
+  }
+  .ap-callout {
+    padding: 5px 11px 5px 5px;
+    font-size: 11.5px;
+  }
+  .ap-callout b {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+  .ap-callout-1 { top: 15%; left: -2px; }
+  .ap-callout-2 { right: -2px; }
+  .ap-callout-3 { bottom: 9%; left: 4%; }
+
+  .systems-band {
+    border-radius: 24px;
+  }
+}
+
+/* Small phones (320-380px): the type floors above are a touch too big for
+   the non-breaking title runs and the mega button's one-line label. */
+@media (max-width: 380px) {
+  .hero-headline {
+    font-size: clamp(2.5rem, 14vw, 3.1rem);
+  }
+  .section-title-dark,
+  .section-title-light,
+  .rp-headline,
+  .final-cta-headline,
+  .ap-title,
+  .systems-title {
+    font-size: clamp(2.1rem, 11vw, 2.75rem);
+  }
+  .btn.btn-mega {
+    font-size: 15.5px;
+    letter-spacing: 0.02em;
+  }
+  .bm-face {
+    gap: 10px;
+    padding: 6px 6px 6px 18px;
+  }
+  .bm-arrow {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* ===================== Reduced motion ===================== */
+@media (prefers-reduced-motion: reduce) {
+  .hh-main,
+  .btn-mega::after,
+  .bm-ring,
+  .bm-face,
+  .bm-face::after,
+  .bm-shine,
+  .cta-pill .cp-shine,
+  .tk-track,
+  .ap-scan-dot,
+  .ap-aurora,
+  .ap-scanline,
+  .ap-callout,
+  .st-glow,
+  .sf-node .sf-icon::after {
+    animation: none !important;
+  }
+  .bm-ring,
+  .ap-scanline {
+    display: none;
+  }
+  .btn-mega:hover .bm-arrow svg,
+  .cta-pill:hover .cp-arrow svg {
+    animation: none;
+  }
+  .btn.btn-mega:hover,
+  .cta-pill:hover {
+    transform: none;
+  }
+}
+
+/* motion.js measures each word's offset inside its line; needs a positioned box */
+.t-main .wr-word {
+  position: relative;
+}
+.js-motion .systems-flow-wrap .sf-pulse {
+  opacity: var(--pulse-o, 1);
+}

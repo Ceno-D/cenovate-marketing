@@ -18,6 +18,35 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
+  // html/body { scroll-behavior: smooth } in styles.css breaks ScrollTrigger:
+  // refresh() jumps to the top to measure every trigger, and smooth scrolling
+  // turns that jump into a glide, so any refresh that ran while the page was
+  // scrolled (resize, late image/font load) measured every trigger from the
+  // wrong place. Toggling it only during refresh doesn't work, GSAP scrolls
+  // before its refreshInit event fires. So while GSAP is running, native smooth
+  // scrolling is off and in-page anchor links glide via JS instead.
+  [document.documentElement, document.body].forEach((el) => { el.style.scrollBehavior = 'auto'; });
+  const reduceAnchors = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click', (e) => {
+    // leave new-tab / modified clicks to the browser
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const hash = link.getAttribute('href');
+    if (hash.length < 2) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: reduceAnchors ? 'auto' : 'smooth' });
+    history.pushState(null, '', hash);
+    // Native fragment links move keyboard/screen-reader focus to the target;
+    // keep that, without letting focus() fight the smooth scroll.
+    if (!target.matches('a, button, input, select, textarea, [tabindex]')) {
+      target.setAttribute('tabindex', '-1');
+    }
+    target.focus({ preventScroll: true });
+  });
+
   // Respect reduced-motion system setting — skip everything, content is
   // already visible by default (these are all gsap.from() reveals, so
   // doing nothing here just means no animation, not hidden content).
@@ -53,7 +82,8 @@
 
   heroTl
     .from('.hero-headline', { opacity: 0, y: 34, duration: 1.2, ease: EASE })
-    .from('.hero-subhead', { opacity: 0, y: 24, duration: 1.0, ease: EASE }, '-=0.75')
+    .from('.hero-search', { opacity: 0, y: 16, scale: 0.96, duration: 0.8, ease: EASE }, '-=0.8')
+    .from('.hero-subhead', { opacity: 0, y: 24, duration: 1.0, ease: EASE }, '-=0.6')
     .from('.hero-ctas .btn', {
       opacity: 0,
       y: 18,
@@ -104,7 +134,8 @@
   });
 
   // ===================== The Real Problem: text builds line by line =====================
-  gsap.from('.rp-headline', { opacity: 0, y: 24, duration: 0.8, ease: EASE, scrollTrigger: scrollDefaults('.real-problem-inner') });
+  // .rp-headline (word-rise) and .rp-closing (scroll-scrubbed word light-up)
+  // are owned by motion.js now, so they're not tweened here as well.
   gsap.from('.rp-body', {
     opacity: 0,
     y: 16,
@@ -120,7 +151,6 @@
     transformOrigin: 'center center',
     scrollTrigger: scrollDefaults('.rp-divider'),
   });
-  gsap.from('.rp-closing', { opacity: 0, y: 14, duration: 0.7, ease: EASE, scrollTrigger: scrollDefaults('.rp-closing') });
   gsap.from('.rp-cta-glow', { opacity: 0, y: 14, duration: 0.6, ease: EASE, scrollTrigger: scrollDefaults('.rp-cta-glow') });
 
   // ===================== Projects: reel cards settle in with a soft scale-up =====================
@@ -229,7 +259,7 @@
 
   // ===================== Final CTA: builds top to bottom =====================
   gsap.from('.final-cta-eyebrow', { opacity: 0, y: 12, duration: 0.6, ease: EASE, scrollTrigger: scrollDefaults('.final-cta-content') });
-  gsap.from('.final-cta-headline', { opacity: 0, y: 20, duration: 0.8, ease: EASE, scrollTrigger: scrollDefaults('.final-cta-content') });
+  // .final-cta-headline gets motion.js's word-rise instead.
   gsap.from('.final-cta-body', { opacity: 0, y: 14, duration: 0.7, ease: EASE, scrollTrigger: scrollDefaults('.final-cta-content') });
   gsap.from('.final-cta-closer', { opacity: 0, y: 12, duration: 0.6, ease: EASE, scrollTrigger: scrollDefaults('.final-cta-content') });
   gsap.from('.final-cta-btn', { opacity: 0, y: 12, duration: 0.6, ease: EASE, scrollTrigger: scrollDefaults('.final-cta-content') });

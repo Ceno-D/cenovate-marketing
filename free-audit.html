@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Marketing Audit — Cenovate Marketing</title>
-  <meta name="description" content="A free audit of your website, Google Business Profile, competitors, and social media — showing exactly where customers can't find you and what to fix first." />
+  <title>Free Marketing Audit | Cenovate Marketing</title>
+  <meta name="description" content="A free audit of your website, Google Business Profile, competitors, and social media, showing exactly where customers can't find you and what to fix first." />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
   <link rel="icon" href="assets/favicon/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -13,9 +13,12 @@
   <meta name="theme-color" content="#bcd044" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=38" />
-  <link rel="stylesheet" href="css/free-audit.css?v=4" />
+  <!-- Same type system as the homepage (2026-12): Big Shoulders headlines,
+       Instrument Serif italic accent lines, Inter Tight body. -->
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800;900&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=41" />
+  <link rel="stylesheet" href="css/brand.css?v=8" />
+  <link rel="stylesheet" href="css/free-audit.css?v=7" />
 </head>
 <body>
 
@@ -52,12 +55,11 @@
     </nav>
 
     <div class="hero-content">
-      <p class="audit-hero-eyebrow">THE FREE MARKETING AUDIT</p>
-      <h1 class="hero-headline">Find Out Exactly Where You're <span class="accent-word">Invisible</span>.</h1>
+      <p class="eyebrow">THE FREE MARKETING AUDIT</p>
+      <h1 class="hero-headline"><span class="hh-main">Find Out Exactly Where You're&nbsp;<span class="hero-accent">Invisible</span>.</span> <span class="hh-serif">And what to fix&nbsp;first.</span></h1>
       <p class="hero-subhead">
         I'll dig into your website, Google Business Profile, competitors, and social media,
-        then hand you a full report showing exactly where customers can't find you and what
-        to fix first. No cost, no obligation.
+        then hand you a full report on where customers can't find you. No&nbsp;cost, no&nbsp;obligation.
       </p>
     </div>
   </section>
@@ -66,8 +68,8 @@
   <section class="audit-proof" id="whats-included">
     <div class="audit-proof-inner">
       <div class="audit-checklist-col">
-        <p class="audit-checklist-eyebrow">WHAT'S INCLUDED</p>
-        <h2 class="audit-checklist-title">Everywhere a customer might look for you, I check it.</h2>
+        <p class="eyebrow eyebrow-dark">WHAT'S INCLUDED</p>
+        <h2 class="audit-checklist-title"><span class="t-main">Everywhere a Customer Might Look for&nbsp;You,</span> <span class="t-serif">I check&nbsp;it.</span></h2>
 
         <div class="check-item">
           <svg class="check-icon" width="22" height="22" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -133,7 +135,7 @@
   <!-- ===================== FORM ===================== -->
   <section class="audit-form-section" id="audit-form">
     <div class="audit-form-inner">
-      <h2 class="audit-form-title">Get Your Free Audit</h2>
+      <h2 class="audit-form-title"><span class="t-main">Get Your Free&nbsp;Audit</span> <span class="t-serif">In your inbox within 24&nbsp;hours.</span></h2>
 
       <form class="audit-form" id="audit-form-el" novalidate>
         <!-- Honeypot: hidden from humans (off-screen, not tabbable, not announced).
@@ -190,11 +192,11 @@
 
         <div class="audit-form-error" id="audit-error" role="alert" hidden></div>
 
-        <button type="submit" class="btn btn-primary audit-submit-btn" id="audit-submit">Get My Free Audit</button>
+        <button type="submit" class="btn btn-primary btn-mega audit-submit-btn" id="audit-submit"><span class="bm-ring" aria-hidden="true"></span><span class="bm-ring bm-ring-2" aria-hidden="true"></span><span class="bm-face"><span class="bm-shine" aria-hidden="true"></span><span class="bm-label">Get My Free Audit</span><span class="bm-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13" /><path d="M13 6l6 6-6 6" /></svg></span></span></button>
       </form>
 
       <div class="audit-form-success" id="audit-success" role="status" aria-live="polite" hidden>
-        Thanks — I'll have your free audit ready within 24 hours, sent straight to your email.
+        Thanks! I'll have your free audit ready within 24 hours, sent straight to your&nbsp;email.
       </div>
     </div>
   </section>
@@ -204,7 +206,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <img src="assets/logo-full.png?v=1" alt="Cenovate Marketing" class="footer-logo" />
-        <p class="footer-tagline">Marketing that actually gets you customers. Built, run, and owned by one person.</p>
+        <p class="footer-tagline">Websites, content, and search for local businesses. Built and run by one&nbsp;person.</p>
         <a href="https://calendar.app.google/LC6op9ZmYjqmFuSz5" class="btn btn-primary footer-book-btn" target="_blank" rel="noopener">Book a Call</a>
       </div>
 
@@ -235,6 +237,6 @@
   </footer>
 
   <script src="js/main.js?v=8"></script>
-  <script src="js/free-audit.js?v=2"></script>
+  <script src="js/free-audit.js?v=3"></script>
 </body>
 </html>

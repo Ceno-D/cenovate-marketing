@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cenovate Marketing: Marketing That Actually Gets You Customers</title>
-  <meta name="description" content="I build the websites, run the ads, create the content, and fix the marketing local businesses can't afford to ignore. All for half of what an agency charges." />
+  <title>Cenovate Marketing: Websites, Reels &amp; SEO That Get Local Businesses Found</title>
+  <meta name="description" content="Websites, on-site video content, SEO, AI search visibility and ads for local businesses. One person does the work, at about half of what an agency charges." />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
   <link rel="icon" href="assets/favicon/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -13,9 +13,10 @@
   <meta name="theme-color" content="#bcd044" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Playfair Display: italic serif accent font for the headline's gradient word,
-       matching the Growaz-inspired bold-sans + italic-serif contrast treatment -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+  <!-- Type system (2026-12, modeled on keanuvisuals.com): Big Shoulders for the
+       tall condensed uppercase headlines, Instrument Serif italic for accent
+       lines, Inter Tight for body copy. Replaces Playfair Display + Inter. -->
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800;900&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Start DNS + TLS handshakes for the hero Spline scene and the GSAP CDN while
        the HTML is still parsing, instead of waiting until the iframe/script tags
        are reached further down. Saves a few hundred ms on the hero background,
@@ -28,7 +29,9 @@
   <!-- ?v= cache-buster — styles.css never had one until now, which is why the
        Projects grid silently failed to update in the browser despite the
        server having the correct CSS. Bump this number on every future CSS edit. -->
-  <link rel="stylesheet" href="css/styles.css?v=40" />
+  <link rel="stylesheet" href="css/styles.css?v=41" />
+  <link rel="stylesheet" href="css/brand.css?v=8" />
+  <link rel="stylesheet" href="css/motion.css?v=5" />
   <!-- Spline viewer runtime: embedding via public share link/iframe, not self-hosted code export.
        Danny upgraded his app.spline.design plan 2026-08-12 to remove the Spline watermark
        (Starter, ~$12-15/mo). Watermark visibility is controlled server-side by Spline based on
@@ -37,6 +40,7 @@
        of a stale cached (watermarked) one. -->
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- ===================== HERO ===================== -->
   <section class="hero">
@@ -86,37 +90,51 @@
            so "Searching." can never land alone on its own line (no one-word
            lines rule). text-wrap:balance alone can't guarantee it here because
            the hard <br /> splits this into two separately-balanced segments. -->
-      <h1 class="hero-headline">Stop Waiting for Customers.<br />Show Up Where They're Already&nbsp;<span class="accent-word">Searching</span>.</h1>
+      <h1 class="hero-headline"><span class="hh-main">They're Already Searching.</span> <span class="hh-serif">Make sure they find&nbsp;<span class="hero-accent">you</span>.</span></h1>
+      <!-- Rotating "search bar" chip. No-JS / reduced-motion users just see
+           "Google". The aria-label carries the full list so screen readers
+           never hear a word mid-swap. -->
+      <div class="hero-search" role="img" aria-label="Customers search for you on Google, Google Maps, ChatGPT and Instagram">
+        <svg class="hs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.6-3.6" /></svg>
+        <span class="hs-label" aria-hidden="true">Searching on</span>
+        <span class="hs-words" aria-hidden="true">
+          <span class="hs-word is-active">Google</span>
+          <span class="hs-word">Google Maps</span>
+          <span class="hs-word">ChatGPT</span>
+          <span class="hs-word">Instagram</span>
+        </span>
+      </div>
       <p class="hero-subhead">
-        Your customers are searching Google, Maps, and AI tools like ChatGPT before they
-        ever call. I build the websites, content, and campaigns that make sure they find you first.
+        Before anyone calls a local business, they look it up. I build the websites,
+        film the content, and fix the search presence that turns that lookup into a phone call.
       </p>
       <div class="hero-ctas">
-        <a href="/free-audit?src=hero" class="btn btn-primary btn-pulse">Get My Free Marketing Audit</a>
+        <a href="/free-audit?src=hero" class="btn btn-primary btn-mega"><span class="bm-ring" aria-hidden="true"></span><span class="bm-ring bm-ring-2" aria-hidden="true"></span><span class="bm-face"><span class="bm-shine" aria-hidden="true"></span><span class="bm-label">Get My Free Marketing Audit</span><span class="bm-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13" /><path d="M13 6l6 6-6 6" /></svg></span></span></a>
         <a href="#projects" class="btn btn-outline">
           <span class="btn-outline-glow"></span>
-          See My Work
+          See the Work
         </a>
       </div>
     </div>
   </section>
 
   <!-- ===================== POSITIONING TICKER ===================== -->
+  <!-- Two counter-scrolling rows: positioning lines in the display face, then
+       the service list in serif italic. Each row repeats its set twice so the
+       loop is seamless; the copy is read once (second set is aria-hidden).
+       motion.js speeds the rows up with scroll velocity; without it the CSS
+       keyframes below still run them at a steady pace. -->
   <section class="ticker-bar" aria-label="What sets Cenovate apart">
-    <div class="ticker-track">
-      <div class="ticker-set">
-        <span>One Person, Powered by AI</span><span class="ticker-dot">&middot;</span>
-        <span>Half the Price of an Agency</span><span class="ticker-dot">&middot;</span>
-        <span>Direct Access, Every Time</span><span class="ticker-dot">&middot;</span>
-        <span>Ranks on Google. Shows Up in AI.</span><span class="ticker-dot">&middot;</span>
-        <span>Elevate. Innovate. Cenovate.</span><span class="ticker-dot">&middot;</span>
+    <div class="tk-row tk-row-1">
+      <div class="tk-track">
+        <div class="tk-set"><span class="tk-item">One Person. Every Channel.</span><span class="tk-star" aria-hidden="true">&#10022;</span><span class="tk-item tk-outline">Agency Work at Half the Price</span><span class="tk-star" aria-hidden="true">&#10022;</span><span class="tk-item">You Talk to Me, Not an Account Manager</span><span class="tk-star" aria-hidden="true">&#10022;</span><span class="tk-item tk-outline">Found on Google. Cited by AI.</span><span class="tk-star" aria-hidden="true">&#10022;</span><span class="tk-item">Elevate. Innovate. Cenovate.</span><span class="tk-star" aria-hidden="true">&#10022;</span></div>
+        <div class="tk-set" aria-hidden="true"><span class="tk-item">One Person. Every Channel.</span><span class="tk-star" aria-hidden="true">&#10022;</span><span class="tk-item tk-outline">Agency Work at Half the Price</span><span class="tk-star" aria-hidden="true">&#10022;</span><span class="tk-item">You Talk to Me, Not an Account Manager</span><span class="tk-star" aria-hidden="true">&#10022;</span><span class="tk-item tk-outline">Found on Google. Cited by AI.</span><span class="tk-star" aria-hidden="true">&#10022;</span><span class="tk-item">Elevate. Innovate. Cenovate.</span><span class="tk-star" aria-hidden="true">&#10022;</span></div>
       </div>
-      <div class="ticker-set" aria-hidden="true">
-        <span>One Person, Powered by AI</span><span class="ticker-dot">&middot;</span>
-        <span>Half the Price of an Agency</span><span class="ticker-dot">&middot;</span>
-        <span>Direct Access, Every Time</span><span class="ticker-dot">&middot;</span>
-        <span>Ranks on Google. Shows Up in AI.</span><span class="ticker-dot">&middot;</span>
-        <span>Elevate. Innovate. Cenovate.</span><span class="ticker-dot">&middot;</span>
+    </div>
+    <div class="tk-row tk-row-2">
+      <div class="tk-track">
+        <div class="tk-set"><span class="tk-item">websites that get calls</span><span class="tk-dot" aria-hidden="true"></span><span class="tk-item">reels filmed on-site</span><span class="tk-dot" aria-hidden="true"></span><span class="tk-item">SEO &amp; local search</span><span class="tk-dot" aria-hidden="true"></span><span class="tk-item">AI search visibility</span><span class="tk-dot" aria-hidden="true"></span><span class="tk-item">Google &amp; Meta ads</span><span class="tk-dot" aria-hidden="true"></span><span class="tk-item">Google Business Profile</span><span class="tk-dot" aria-hidden="true"></span><span class="tk-item">instant lead follow-up</span><span class="tk-dot" aria-hidden="true"></span><span class="tk-item">landing pages</span><span class="tk-dot" aria-hidden="true"></span></div>
+        <div class="tk-set" aria-hidden="true"><span class="tk-item">websites that get calls</span><span class="tk-dot" aria-hidden="true"></span><span class="tk-item">reels filmed on-site</span><span class="tk-dot" aria-hidden="true"></span><span class="tk-item">SEO &amp; local search</span><span class="tk-dot" aria-hidden="true"></span><span class="tk-item">AI search visibility</span><span class="tk-dot" aria-hidden="true"></span><span class="tk-item">Google &amp; Meta ads</span><span class="tk-dot" aria-hidden="true"></span><span class="tk-item">Google Business Profile</span><span class="tk-dot" aria-hidden="true"></span><span class="tk-item">instant lead follow-up</span><span class="tk-dot" aria-hidden="true"></span><span class="tk-item">landing pages</span><span class="tk-dot" aria-hidden="true"></span></div>
       </div>
     </div>
   </section>
@@ -125,25 +143,64 @@
   <section class="what-i-do" id="services">
     <div class="section-header">
       <p class="eyebrow eyebrow-dark">WHAT I DO</p>
-      <h2 class="section-title-dark">Full Marketing Services. One Person Behind All of It.</h2>
-      <p class="section-subhead-dark">Faster turnarounds, consistent quality, and someone who actually dedicates himself to knowing your business.</p>
+      <h2 class="section-title-dark"><span class="t-main">Everything It Takes to Get&nbsp;Found.</span> <span class="t-serif">One person doing&nbsp;it.</span></h2>
+      <p class="section-subhead-dark">You get one person who learns your business, does the work, and picks up when you call. No handoffs, and no waiting on a team.</p>
     </div>
 
     <div class="service-cards-primary">
       <div class="service-card-primary">
-        <p class="service-label">SERVICE 01</p>
-        <h3>SEO, GEO &amp; AEO</h3>
-        <p class="service-body">Show up in Google, Google Maps, and now ChatGPT, Perplexity, and AI Overviews. It's not just search results anymore.</p>
+        <div class="svc-viz viz-seo" aria-hidden="true">
+          <div class="vs-bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.6-3.6" /></svg>
+            <span class="vs-query">window tint near me</span><span class="vs-caret"></span>
+          </div>
+          <div class="vs-results">
+            <div class="vs-row vs-row-a"><i class="vs-fav"></i><span class="vs-lines"><b></b><b></b></span><span class="vs-stars">&#9733;&#9733;&#9733;</span></div>
+            <div class="vs-row vs-row-b"><i class="vs-fav"></i><span class="vs-lines"><b></b><b></b></span><span class="vs-stars">&#9733;&#9733;&#9733;&#9733;</span></div>
+            <div class="vs-row vs-row-you"><i class="vs-fav"></i><span class="vs-you">Your Business</span><span class="vs-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          </div>
+          <div class="vs-ai"><span class="vs-ai-spark">&#10022;</span><span>AI pick: <strong>Your Business</strong></span></div>
+        </div>
+        <p class="service-label">SERVICE 01 &middot; SEO, GEO &amp; AEO</p>
+        <h3>Get Found on Google, Maps, and&nbsp;AI</h3>
+        <p class="service-body">Rank on Google and in the map pack, and get named when people ask ChatGPT, Perplexity, or Google's AI Overviews who to&nbsp;call.</p>
       </div>
       <div class="service-card-primary">
-        <p class="service-label">SERVICE 02</p>
-        <h3>Content Creation</h3>
-        <p class="service-body">I show up on-site, film it myself, and edit it into Reels that actually get watched. No stock footage, no AI slop.</p>
+        <div class="svc-viz viz-reel" aria-hidden="true">
+          <div class="vr-phone">
+            <img class="vr-shot" src="assets/reels/parkway-reel-thumb.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="vr-tag"><span class="vr-tag-raw">RAW</span><span class="vr-tag-final">FINAL</span></span>
+            <span class="vr-cap vr-cap-1">Watch this</span>
+            <span class="vr-cap vr-cap-2">install &#128293;</span>
+          </div>
+          <div class="vr-edit">
+            <div class="vr-track"><i class="vr-clip c1"></i><i class="vr-clip c2"></i><i class="vr-clip c3"></i></div>
+            <div class="vr-track"><i class="vr-clip t1"></i><i class="vr-clip t2"></i></div>
+            <div class="vr-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="vr-playhead"></span>
+          </div>
+        </div>
+        <p class="service-label">SERVICE 02 &middot; CONTENT CREATION</p>
+        <h3>Reels Filmed at Your&nbsp;Business</h3>
+        <p class="service-body">I come to you, film the real work, and edit it into Reels people watch to the end. No stock footage and no AI&nbsp;filler.</p>
       </div>
       <div class="service-card-primary">
-        <p class="service-label">SERVICE 03</p>
-        <h3>Websites</h3>
-        <p class="service-body">Custom-built, fast, and yours. Not a $30/month template you're renting from Wix forever.</p>
+        <div class="svc-viz viz-web" aria-hidden="true">
+          <div class="vw-browser">
+            <div class="vw-chrome"><i></i><i></i><i></i><span class="vw-url">yourbusiness.com</span></div>
+            <div class="vw-page">
+              <span class="vw-nav"></span>
+              <span class="vw-hero"></span>
+              <span class="vw-hero vw-hero-2"></span>
+              <span class="vw-btn">Call Now<svg class="vw-cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 1.6L9.6 20z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round" /></svg></span>
+              <span class="vw-cards"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <div class="vw-toast"><span class="vw-toast-dot"></span>New call request</div>
+        </div>
+        <p class="service-label">SERVICE 03 &middot; WEBSITES</p>
+        <h3>A Website You Own That Gets&nbsp;Calls</h3>
+        <p class="service-body">Custom-built, fast on a phone, and yours outright. Not a $30-a-month template you rent from Wix&nbsp;forever.</p>
       </div>
     </div>
 
@@ -153,7 +210,7 @@
       <div class="service-grid-item">
         <div class="service-grid-text">
           <h4>Google &amp; Meta Ads</h4>
-          <p>Campaigns built to spend your budget on customers, not on guesswork.</p>
+          <p>Campaigns that spend your budget on people ready to buy, with tracking that shows what&#39;s&nbsp;working.</p>
         </div>
         <svg class="grid-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor">
           <circle cx="20" cy="20" r="8" stroke-width="2"/>
@@ -174,7 +231,7 @@
       <div class="service-grid-item">
         <div class="service-grid-text">
           <h4>AI Implementation</h4>
-          <p>Speed-to-lead systems that respond before your competitor sees the&nbsp;notification.</p>
+          <p>Instant replies to new leads, so you answer before the next shop even sees the&nbsp;notification.</p>
         </div>
         <svg class="grid-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor">
           <!-- gear ring: 6 chunky teeth, sized to stay legible at 34px render size -->
@@ -193,8 +250,8 @@
 
       <div class="service-grid-item">
         <div class="service-grid-text">
-          <h4>GBP Optimization</h4>
-          <p>The map pack is where local buying decisions happen. I make sure you're on it.</p>
+          <h4>Google Business Profile</h4>
+          <p>Most local calls start in the map pack. I keep your profile complete, active, and built to show up&nbsp;there.</p>
         </div>
         <svg class="grid-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M20 6c-5 0-9 3.8-9 9.2C11 21.5 20 34 20 34s9-12.5 9-18.8C29 9.8 25 6 20 6z" stroke-width="2" stroke-linejoin="round"/>
@@ -205,7 +262,7 @@
       <div class="service-grid-item">
         <div class="service-grid-text">
           <h4>Landing Page Design</h4>
-          <p>Single-offer pages built for one campaign, one goal, no&nbsp;distractions.</p>
+          <p>One offer, one goal, nothing to distract. Built to turn ad clicks into&nbsp;calls.</p>
         </div>
         <svg class="grid-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor">
           <!-- browser window with a cursor-click accent, matching the reference concept -->
@@ -222,9 +279,44 @@
       </div>
     </div>
 
-    <div class="audit-cta on-light">
-      <p class="audit-cta-line">Find Out What's Costing You Customers.</p>
-      <a class="audit-cta-btn" href="/free-audit?src=what-i-do#whats-included">See What's Included <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <!-- Audit panel A: what the free audit checks. Rows "scan" in one after
+         another (motion.js); default CSS shows every row already checked. -->
+    <div class="audit-panel audit-panel-light">
+      <div class="ap-copy">
+        <p class="eyebrow eyebrow-dark">FREE MARKETING AUDIT</p>
+        <h3 class="ap-title"><span class="t-main">Find Out What's Costing You&nbsp;Customers.</span></h3>
+        <p class="ap-sub">I check every place a customer might look for you, then show you exactly what's sending them to someone&nbsp;else.</p>
+        <a class="cta-pill cta-pill-ink" href="/free-audit?src=what-i-do#whats-included"><span class="cp-shine" aria-hidden="true"></span><span class="cp-label">See What's Included</span><span class="cp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13" /><path d="M13 6l6 6-6 6" /></svg></span></a>
+      </div>
+      <div class="ap-scan">
+        <p class="ap-scan-head"><span class="ap-scan-dot" aria-hidden="true"></span>Your audit covers</p>
+        <ul class="ap-list">
+          <li class="ap-row">
+            <span class="ap-num">01</span>
+            <span class="ap-text"><strong>Website</strong><span>Speed, mobile, content, and what Google can read</span></span>
+            <span class="ap-bar" aria-hidden="true"><i></i></span>
+            <span class="ap-check" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="currentColor" /><path d="M6 10.5L8.5 13L14 7" stroke="#11130a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          </li>
+          <li class="ap-row">
+            <span class="ap-num">02</span>
+            <span class="ap-text"><strong>Google Business Profile</strong><span>Completeness, reviews, and map-pack ranking</span></span>
+            <span class="ap-bar" aria-hidden="true"><i></i></span>
+            <span class="ap-check" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="currentColor" /><path d="M6 10.5L8.5 13L14 7" stroke="#11130a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          </li>
+          <li class="ap-row">
+            <span class="ap-num">03</span>
+            <span class="ap-text"><strong>Competition</strong><span>How you stack up against the businesses nearest&nbsp;you</span></span>
+            <span class="ap-bar" aria-hidden="true"><i></i></span>
+            <span class="ap-check" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="currentColor" /><path d="M6 10.5L8.5 13L14 7" stroke="#11130a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          </li>
+          <li class="ap-row">
+            <span class="ap-num">04</span>
+            <span class="ap-text"><strong>Social Media</strong><span>What people see when they check you out</span></span>
+            <span class="ap-bar" aria-hidden="true"><i></i></span>
+            <span class="ap-check" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="currentColor" /><path d="M6 10.5L8.5 13L14 7" stroke="#11130a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -237,11 +329,11 @@
     <div class="rp-gradient-overlay" aria-hidden="true"></div>
     <div class="real-problem-inner">
       <p class="eyebrow">THE REAL PROBLEM</p>
-      <h2 class="rp-headline">Your Next Customer Is Already Comparing You.</h2>
-      <p class="rp-body">They are looking at your website, your reviews, your competitors, and what Google and AI say about your business. Every missing answer gives them a reason to keep looking.</p>
-      <p class="rp-body">Strong marketing makes the choice easier. It puts your business in front of the right people and gives them enough confidence to take the next step.</p>
+      <h2 class="rp-headline"><span class="t-main">Your Next Customer Is Comparing&nbsp;You.</span> <span class="t-serif">Right now, before they ever&nbsp;call.</span></h2>
+      <p class="rp-body">They&#39;re checking your website, your reviews, your competitors, and what Google and AI say about you. Every gap is one more reason to call someone&nbsp;else.</p>
+      <p class="rp-body">Good marketing closes those gaps. It puts you in front of the right people and gives them enough confidence to pick up the&nbsp;phone.</p>
       <div class="rp-divider"></div>
-      <p class="rp-closing">The problem isn't the quality of your work. It's how little of that quality customers can see before they call.</p>
+      <p class="rp-closing">Your work is good. The problem is how little of it people can see before they&nbsp;call.</p>
       <div class="rp-cta-glow">
         <a href="/free-audit?src=real-problem" class="rp-cta-btn">Get My Free Marketing Audit</a>
       </div>
@@ -252,7 +344,7 @@
   <section class="projects" id="projects">
     <div class="section-header">
       <p class="eyebrow">REAL WORK. REAL BUSINESSES.</p>
-      <h2 class="section-title-light">Content that builds trust. Sites that build credibility. Proof you can watch for yourself.</h2>
+      <h2 class="section-title-light"><span class="t-main">Reels People Watch. Sites That Get&nbsp;Calls.</span> <span class="t-serif">Press play and judge for&nbsp;yourself.</span></h2>
     </div>
 
     <div class="project-cards-wrap">
@@ -442,9 +534,28 @@
       </a>
     </div>
 
-    <div class="audit-cta">
-      <p class="audit-cta-line">See How Your Business Stacks Up.</p>
-      <a class="audit-cta-btn" href="/free-audit?src=projects#whats-included">View a Sample Audit <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <!-- Audit panel B: a real sample report (same image the /free-audit page
+         uses, no business named) in a tilted report window with callouts. -->
+    <div class="audit-panel audit-panel-dark">
+      <div class="ap-aurora" aria-hidden="true"></div>
+      <div class="ap-copy">
+        <p class="eyebrow">SAMPLE AUDIT</p>
+        <h3 class="ap-title"><span class="t-main">See How Your Business Stacks&nbsp;Up.</span> <span class="t-serif">Side by side with the competition.</span></h3>
+        <p class="ap-sub">Reviews, rankings, search demand, and website health, in one report written in plain&nbsp;English.</p>
+        <a class="cta-pill cta-pill-lime" href="/free-audit?src=projects#whats-included"><span class="cp-shine" aria-hidden="true"></span><span class="cp-label">View a Sample Audit</span><span class="cp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13" /><path d="M13 6l6 6-6 6" /></svg></span></a>
+      </div>
+      <div class="ap-report">
+        <div class="ap-report-window">
+          <div class="ap-report-chrome" aria-hidden="true"><i></i><i></i><i></i><span>Free Marketing Audit &middot; sample</span></div>
+          <div class="ap-report-body">
+            <img src="assets/free-audit-sample-website.png" alt="Page from a real sample audit report: Google reviews by location, website findings by severity, and monthly search volume for top local terms" loading="lazy" decoding="async" />
+            <span class="ap-scanline" aria-hidden="true"></span>
+          </div>
+        </div>
+        <span class="ap-callout ap-callout-1" aria-hidden="true"><b>01</b>Reviews by location</span>
+        <span class="ap-callout ap-callout-2" aria-hidden="true"><b>02</b>Website issues, ranked</span>
+        <span class="ap-callout ap-callout-3" aria-hidden="true"><b>03</b>What people search</span>
+      </div>
     </div>
   </section>
 
@@ -456,9 +567,9 @@
     <div class="startup-inner">
       <div class="startup-copy">
         <p class="eyebrow eyebrow-dark">STARTING A NEW&nbsp;BUSINESS?</p>
-        <h2 class="startup-headline">You Don't Need a Marketing Retainer to Get&nbsp;Started.</h2>
-        <p class="startup-body">Customers still expect to find a real website when they look you up. If your business is new and you have nothing online yet, I can build that first piece as a one-time&nbsp;project.</p>
-        <p class="startup-body">You get a custom website that explains what you do, works properly on a phone, and gives people a clear way to contact&nbsp;you.</p>
+        <h2 class="startup-headline"><span class="t-main">You Don't Need a Marketing&nbsp;Retainer</span> <span class="t-serif">to get&nbsp;started.</span></h2>
+        <p class="startup-body">People still expect a real website when they look you up. If your business is new and there&#39;s nothing online yet, I can build that first piece as a one-time&nbsp;project.</p>
+        <p class="startup-body">You get a custom site that explains what you do, works on a phone, and gives people an easy way to reach&nbsp;you.</p>
 
         <div class="startup-example">
           <p class="startup-example-label">RECENT EXAMPLE</p>
@@ -504,8 +615,8 @@
   <section class="skills-section" id="how-i-work">
     <div class="section-header">
       <p class="eyebrow eyebrow-dark">THE CENOVATE DIFFERENCE</p>
-      <h2 class="section-title-dark">Why It Takes <span class="accent-word skills-header-accent">Both</span>.</h2>
-      <p class="section-subhead-dark">I pair the speed of AI-powered tools with judgment you only get from doing the actual work, because growing a business takes both.</p>
+      <h2 class="section-title-dark"><span class="t-main">AI Speed. Human&nbsp;Judgment.</span> <span class="t-serif">Why it takes&nbsp;both.</span></h2>
+      <p class="section-subhead-dark">AI tools give me speed. Doing the work by hand gives me judgment. Growing a business takes&nbsp;both.</p>
     </div>
 
     <div class="skills-split">
@@ -524,7 +635,7 @@
           </svg>
         </div>
         <h3><span class="accent-word skill-accent-green">Technical Skill</span> Gives Me the Power to Scale.</h3>
-        <p>I automate the busywork and let real data steer the decisions, so you grow fast and still sound like you.</p>
+        <p>I automate the busywork and let real numbers drive the decisions, so you grow faster and still sound like&nbsp;yourself.</p>
         <div class="skill-tags">
           <span>AI Tools</span>
           <span>Automation</span>
@@ -542,7 +653,7 @@
           </svg>
         </div>
         <h3><span class="accent-word skill-accent-lightgreen">Creative Instinct</span> Gives Me the Power to Connect.</h3>
-        <p>Storytelling, on-site filming, and brand instinct are what separate forgettable content from the work people actually remember.</p>
+        <p>Storytelling, on-site filming, and a feel for your brand are what make people remember you instead of scrolling&nbsp;past.</p>
         <div class="skill-tags">
           <span>Content Creation</span>
           <span>Storytelling</span>
@@ -553,15 +664,54 @@
       </div>
     </div>
 
-    <p class="skills-closer">The businesses winning right now aren't just running ads. They're running <strong>systems</strong>.</p>
+    <!-- Systems statement: "ads" gets struck through, then a pulse runs through
+         a five-step system so "systems" means something concrete. -->
+    <div class="systems-band">
+      <div class="systems-aurora" aria-hidden="true"></div>
+      <p class="eyebrow">THE REAL DIFFERENCE</p>
+      <h3 class="systems-title">
+        <span class="t-main">The businesses winning right now aren't just running <span class="st-strike">ads</span>.</span>
+        <span class="t-serif">They're running <span class="st-glow">systems</span>.</span>
+      </h3>
+      <div class="systems-flow-wrap">
+        <span class="sf-line" aria-hidden="true"><span class="sf-line-fill"></span><span class="sf-pulse"></span></span>
+      <ol class="systems-flow" aria-label="How a marketing system turns a search into a customer">
+        <li class="sf-node">
+          <span class="sf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4-4" /></svg></span>
+          <span class="sf-title">Get Found</span>
+          <span class="sf-sub">Google, Maps, and AI answers</span>
+        </li>
+        <li class="sf-node">
+          <span class="sf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2.5" /><path d="M3 9h18" /><path d="M7 13h6" /></svg></span>
+          <span class="sf-title">Win the Click</span>
+          <span class="sf-sub">A site that makes calling easy</span>
+        </li>
+        <li class="sf-node">
+          <span class="sf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5" /><path d="M10.5 9.5v5l4-2.5z" fill="currentColor" stroke="none" /></svg></span>
+          <span class="sf-title">Build Trust</span>
+          <span class="sf-sub">Reels and reviews that prove it</span>
+        </li>
+        <li class="sf-node">
+          <span class="sf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z" /></svg></span>
+          <span class="sf-title">Follow Up Fast</span>
+          <span class="sf-sub">Instant replies to new leads</span>
+        </li>
+        <li class="sf-node sf-end">
+          <span class="sf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z" /></svg></span>
+          <span class="sf-title">Booked Customer</span>
+          <span class="sf-sub">The part that pays the&nbsp;bills</span>
+        </li>
+      </ol>
+      </div>
+    </div>
   </section>
 
   <!-- ===================== HOW I WORK (PROCESS) ===================== -->
   <section class="process-section" id="process">
     <div class="section-header">
       <p class="eyebrow">HOW I WORK</p>
-      <h2 class="section-title-light">One <span class="accent-word process-accent">Process</span>. Every Time.</h2>
-      <p class="process-subhead">No two businesses are the same, but the path I take to get you results is. Here's exactly how it works.</p>
+      <h2 class="section-title-light"><span class="t-main">One&nbsp;Process.</span> <span class="t-serif">Every single&nbsp;time.</span></h2>
+      <p class="process-subhead">Every business is different. The way I get you results isn&#39;t. Here&#39;s exactly how it&nbsp;works.</p>
     </div>
 
     <div class="process-hub">
@@ -570,7 +720,7 @@
           <p class="process-num">01</p>
           <h3>Discovery &amp; Audit</h3>
           <p class="process-label">Where I Start</p>
-          <p class="process-body">I dig deep into your current presence, competitors, and real market opportunity, so I know exactly where the growth is hiding before I touch anything.</p>
+          <p class="process-body">I study your website, reviews, rankings, and competitors to find where the growth is before I change&nbsp;anything.</p>
           <div class="audit-cta-inline">
             <a class="audit-cta-btn" href="/free-audit?src=process-step1#whats-included">See What's Included <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
@@ -579,7 +729,7 @@
           <p class="process-num">02</p>
           <h3>Strategy Development</h3>
           <p class="process-label">Where It Gets Built</p>
-          <p class="process-body">I build a custom plan around your goals, audience, and budget: SEO, content, lead gen, web performance. Not a generic template.</p>
+          <p class="process-body">A plan built around your goals, customers, and budget, covering the site, content, search, and leads. No generic&nbsp;package.</p>
         </div>
       </div>
 
@@ -604,13 +754,13 @@
           <p class="process-num">03</p>
           <h3>Execution</h3>
           <p class="process-label">Where It Goes Live</p>
-          <p class="process-body">I implement across every channel: optimizing the site, building content, improving rankings, launching lead gen. Strategy becomes results here.</p>
+          <p class="process-body">I do the work across every channel: fixing the site, filming content, improving rankings, and launching&nbsp;campaigns.</p>
         </div>
         <div class="process-card process-card-green">
           <p class="process-num">04</p>
           <h3>Tracking &amp; Refinement</h3>
           <p class="process-label">Where It Compounds</p>
-          <p class="process-body">I track what's actually working, then refine and scale it. Nothing here is set-and-forget. It gets sharper the longer we work together.</p>
+          <p class="process-body">I track what&#39;s working, cut what isn&#39;t, and put more behind the winners. It gets sharper every month we work&nbsp;together.</p>
         </div>
       </div>
     </div>
@@ -634,7 +784,7 @@
     <div class="mission-inner">
       <div class="section-header">
         <p class="eyebrow">WHY IT WORKS</p>
-        <h2 class="section-title-light">Why <span class="accent-word mission-accent">Cenovate</span> Your Business.</h2>
+        <h2 class="section-title-light"><span class="t-main">Why&nbsp;Cenovate</span> <span class="t-serif">your&nbsp;business.</span></h2>
       </div>
 
       <div class="mission-timeline">
@@ -646,7 +796,7 @@
           <div class="timeline-content">
             <p class="timeline-num">01</p>
             <h3>One Person, Every Discipline</h3>
-            <p>SEO, GEO, content, ads, web design: I don't hand you off to a different specialist for each piece. It all comes from the same person who actually studies your business, start to finish.</p>
+            <p>SEO, GEO, content, ads, and web design all come from the same person. Nobody hands you off to a new specialist for each piece, and nothing gets lost in&nbsp;between.</p>
           </div>
           <div class="timeline-dot" aria-hidden="true"></div>
         </div>
@@ -656,7 +806,7 @@
           <div class="timeline-content">
             <p class="timeline-num">02</p>
             <h3>Built for Where Search Is Headed</h3>
-            <p>I'm not running the same SEO playbook from five years ago. Your customers are searching Google, Maps, and now AI tools like ChatGPT before they ever call, and I build for all of it, not just the old rules.</p>
+            <p>Search changed. People now ask ChatGPT and Google&#39;s AI for recommendations alongside regular search and Maps. I build for all of it, not the playbook from five years&nbsp;ago.</p>
           </div>
         </div>
 
@@ -664,7 +814,7 @@
           <div class="timeline-content">
             <p class="timeline-num">03</p>
             <h3>No Templates, No Middlemen</h3>
-            <p>Your strategy is built around your actual business, not a one-size-fits-all package. And you're talking to me directly, not an account manager relaying messages.</p>
+            <p>Your plan is built around your actual business, not a package off a shelf. And you talk to me directly, not an account manager passing messages&nbsp;along.</p>
           </div>
           <div class="timeline-dot" aria-hidden="true"></div>
         </div>
@@ -674,7 +824,7 @@
           <div class="timeline-content">
             <p class="timeline-num">04</p>
             <h3>Agency Results, Without the Agency Price</h3>
-            <p>No office, no sales team, no three layers of management to pay for. Just the work, at half of what an agency charges.</p>
+            <p>No office, no sales team, and no layers of management to pay for. You pay for the work, at about half of what an agency&nbsp;charges.</p>
           </div>
         </div>
       </div>
@@ -688,10 +838,10 @@
   <section class="final-cta-section" id="contact">
       <div class="final-cta-content">
         <p class="eyebrow final-cta-eyebrow">THE FREE AUDIT</p>
-        <h2 class="final-cta-headline">When Someone <span class="accent-word final-cta-accent">Googles</span> You Tonight, What Do They Find?</h2>
-        <p class="final-cta-body">Let's face it: marketing is tough. There are a lot of moving parts, and it's hard to know where to actually focus. In your free audit, I'll show you exactly where you show up when people nearby search for what you do, how you stack up against the businesses next door, and where you're leaving money on the table. No cost, no obligation.</p>
+        <h2 class="final-cta-headline"><span class="t-main">When Someone Googles You&nbsp;Tonight,</span> <span class="t-serif">what do they&nbsp;find?</span></h2>
+        <p class="final-cta-body">Marketing has a lot of moving parts, and it&#39;s hard to know what to fix first. Your free audit shows where you appear when people nearby search for what you do, how you compare to the competition down the street, and where customers are slipping away. No cost and no&nbsp;obligation.</p>
         <p class="final-cta-closer">No one is going to obsess over your success as much as I do.</p>
-        <a href="/free-audit?src=final-cta" class="btn btn-primary final-cta-btn btn-pulse">Get My Free Marketing Audit</a>
+        <a href="/free-audit?src=final-cta" class="btn btn-primary final-cta-btn btn-mega"><span class="bm-ring" aria-hidden="true"></span><span class="bm-ring bm-ring-2" aria-hidden="true"></span><span class="bm-face"><span class="bm-shine" aria-hidden="true"></span><span class="bm-label">Get My Free Marketing Audit</span><span class="bm-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13" /><path d="M13 6l6 6-6 6" /></svg></span></span></a>
       </div>
   </section>
 
@@ -700,7 +850,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <img src="assets/logo-full.png?v=1" alt="Cenovate Marketing" class="footer-logo" />
-        <p class="footer-tagline">Marketing that actually gets you customers. Built, run, and owned by one person.</p>
+        <p class="footer-tagline">Websites, content, and search for local businesses. Built and run by one&nbsp;person.</p>
         <!-- Real destination is Danny's Google Calendar booking link — kept
              out of the visible text per his ask, only used as the href. -->
         <a href="https://calendar.app.google/LC6op9ZmYjqmFuSz5" class="btn btn-primary footer-book-btn" target="_blank" rel="noopener">Book a Call</a>
@@ -737,7 +887,8 @@
        the right way to bring it in (framework-agnostic, drop-in <script>). -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="js/animations.js?v=3"></script>
+  <script src="js/animations.js?v=7"></script>
+  <script src="js/motion.js?v=6"></script>
   <script src="js/main.js?v=9"></script>
 </body>
 </html>

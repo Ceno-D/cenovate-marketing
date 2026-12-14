@@ -9,6 +9,10 @@
   var consentRow = document.getElementById('consent-row');
   var consentCheckbox = document.getElementById('audit-consent');
   var submitBtn = document.getElementById('audit-submit');
+  // The button is the layered "mega" pill (rings, face, label, arrow), so only
+  // the label's text changes; setting the button's own textContent would wipe
+  // the other layers.
+  var submitLabel = submitBtn.querySelector('.bm-label') || submitBtn;
   var errorBox = document.getElementById('audit-error');
   var successBox = document.getElementById('audit-success');
 
@@ -55,7 +59,7 @@
     }
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending...';
+    submitLabel.textContent = 'Sending...';
 
     fetch('/api/audit-request', {
       method: 'POST',
@@ -70,10 +74,10 @@
       .catch(function (err) {
         console.error('Audit request submit failed:', err);
         errorBox.textContent =
-          "Something went wrong on our end — please email me directly at daniel@cenovatemarketing.com and I'll get your audit started.";
+          "Something went wrong on our end. Please email me directly at daniel@cenovatemarketing.com and I'll get your audit started.";
         errorBox.hidden = false;
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Get My Free Audit';
+        submitLabel.textContent = 'Get My Free Audit';
       });
   });
 })();

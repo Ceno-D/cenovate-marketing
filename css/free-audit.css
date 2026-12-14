@@ -1,18 +1,51 @@
 /* ===================== Free Audit page — additive styles ===================== */
-/* Loaded after css/styles.css — reuses all brand tokens, .btn/.hero/.navbar/.site-footer
-   classes from there. Everything below is new to this page only. */
+/* Loaded after css/styles.css and css/brand.css. Reuses the brand tokens,
+   .btn/.hero/.navbar/.site-footer from styles.css and the type system
+   (.hh-main/.hh-serif, .t-main/.t-serif, .eyebrow pills, .btn-mega) from
+   brand.css. Everything below is new to this page only. */
 
 /* Shorter hero than the homepage's (headline + subhead only, no scroll-hint clutter) */
 .hero-short {
   min-height: 62vh;
 }
 
-.audit-hero-eyebrow {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--color-green-bright);
-  margin-bottom: 16px;
+.hero-short .hero-content {
+  padding-bottom: 56px;
+}
+
+/* One step down from the homepage hero, which has a full screen to fill */
+.hero-short .hero-headline {
+  font-size: clamp(2.9rem, min(7.4vw, 12.5vh), 7.25rem);
+}
+
+.hero-short .hero-subhead {
+  margin-bottom: 0;
+}
+
+/* Lime underline under "Invisible". brand.css styles the line itself
+   (.hero-headline .hero-accent::after); this page has no motion.js, so the
+   box it hangs from is set here and it is always drawn. */
+.hero-accent {
+  position: relative;
+}
+.hero-accent::after {
+  content: '';
+  position: absolute;
+  left: 2%;
+  right: 4%;
+  bottom: 0.04em;
+  height: 0.06em;
+  pointer-events: none;
+}
+
+/* ===================== Section titles (same system as the homepage) ===================== */
+.audit-checklist-title,
+.audit-form-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.004em;
+  line-height: 0.93;
 }
 
 /* ===================== Two-column: checklist + dashboard mockup ===================== */
@@ -20,6 +53,7 @@
   background: var(--color-cream);
   color: var(--color-ink);
   padding: 100px 48px;
+  overflow-x: clip;
 }
 
 .audit-proof-inner {
@@ -38,41 +72,44 @@
   }
 }
 
-.audit-checklist-eyebrow {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--color-green-deep);
-  margin-bottom: 12px;
-}
-
 .audit-checklist-title {
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-  font-weight: 700;
-  margin-bottom: 28px;
+  --title-grad: var(--grad-on-light);
+  --serif-color: var(--color-green-deep);
+  font-size: clamp(2.5rem, 4.4vw, 4rem);
+  margin-bottom: 34px;
 }
 
+/* Four rows ruled off like a report's line items */
 .check-item {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  margin-bottom: 24px;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(22, 24, 12, 0.1);
+}
+.check-item:last-child {
+  border-bottom: 1px solid rgba(22, 24, 12, 0.1);
 }
 
 .check-icon {
   flex-shrink: 0;
   color: var(--color-green);
-  margin-top: 2px;
+  margin-top: 0;
 }
 
+/* Same treatment as the homepage card titles: condensed caps */
 .check-item h3 {
-  font-size: 16.5px;
-  font-weight: 700;
-  margin-bottom: 4px;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
 }
 
 .check-item p {
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.6;
   color: var(--color-ink-muted);
 }
@@ -119,7 +156,7 @@
   top: 0;
   left: 0;
   z-index: 1;
-  width: 420px;
+  width: min(420px, 82%);
   background: #ffffff;
   transform: rotate(-2deg);
 }
@@ -129,11 +166,14 @@
   border-top: 1px solid #ececec;
 }
 
+/* Anchored to the column's right edge (not a fixed 230px from the left), so
+   on windows under ~1200px it no longer hangs past the viewport and adds a
+   sideways scrollbar. */
 .sample-card-social {
   top: 270px;
-  left: 230px;
+  right: 8px;
   z-index: 2;
-  width: 340px;
+  width: min(340px, 66%);
   background: #0d0f08;
   transform: rotate(2deg);
 }
@@ -175,11 +215,12 @@
 }
 
 .audit-form-title {
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-  font-weight: 700;
+  --title-grad: var(--grad-on-dark);
+  --serif-color: var(--color-green);
+  font-size: clamp(2.75rem, 5.6vw, 4.75rem);
   color: #fff;
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 44px;
 }
 
 .audit-form {
@@ -202,10 +243,12 @@
 
 .field label {
   display: block;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.75);
-  margin-bottom: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.66);
+  margin-bottom: 9px;
 }
 
 .field input {
@@ -217,11 +260,14 @@
   font-size: 16px;
   color: #fff;
   font-family: var(--font-body);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .field input:focus {
   outline: none;
   border-color: var(--color-green);
+  background-color: rgba(188, 208, 68, 0.06);
+  box-shadow: 0 0 0 4px rgba(188, 208, 68, 0.16);
 }
 
 .field input::placeholder {
@@ -251,16 +297,42 @@
   text-decoration: underline;
 }
 
+/* The homepage's "mega" CTA (brand.css .btn-mega), stretched to the form's
+   width. The label is padded by the arrow badge's width so it sits on the
+   pill's true center. */
 .audit-submit-btn {
+  display: flex;
   width: 100%;
   border: none;
   cursor: pointer;
-  margin-top: 8px;
+  margin-top: 14px;
+}
+.audit-submit-btn .bm-face {
+  width: 100%;
+}
+.audit-submit-btn .bm-label {
+  flex: 1;
+  text-align: center;
+  padding-left: 46px;
 }
 
+/* While sending: dim it and stop the heartbeat so it reads as busy */
 .audit-submit-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+.audit-submit-btn:disabled:hover {
+  transform: none;
+}
+.audit-submit-btn:disabled::after,
+.audit-submit-btn:disabled .bm-ring,
+.audit-submit-btn:disabled .bm-face,
+.audit-submit-btn:disabled .bm-face::after,
+.audit-submit-btn:disabled .bm-shine {
+  animation: none;
+}
+.audit-submit-btn:disabled .bm-ring {
+  opacity: 0;
 }
 
 .audit-form-error {
@@ -278,4 +350,43 @@
   font-size: 17px;
   line-height: 1.6;
   padding: 40px 0;
+}
+
+/* ===================== Phones ===================== */
+/* Same side gutters as the homepage sections at each breakpoint */
+@media (max-width: 900px) {
+  .audit-proof {
+    padding: 80px 24px;
+  }
+  .audit-form-section {
+    padding: 88px 24px;
+  }
+}
+@media (max-width: 600px) {
+  .audit-proof {
+    padding: 64px 20px;
+  }
+  .audit-form-section {
+    padding: 72px 20px;
+  }
+  .check-item h3 {
+    font-size: 21px;
+  }
+  .audit-submit-btn .bm-label {
+    padding-left: 42px;
+  }
+}
+@media (max-width: 380px) {
+  /* "You're&nbsp;Invisible." is one unbreakable run (so "Invisible" never
+     sits alone on the last line); this size keeps it inside a 320px screen. */
+  .hero-short .hero-headline {
+    font-size: clamp(2.3rem, 12.4vw, 2.9rem);
+  }
+  .audit-checklist-title,
+  .audit-form-title {
+    font-size: clamp(2.1rem, 11vw, 2.5rem);
+  }
+  .audit-submit-btn .bm-label {
+    padding-left: 38px;
+  }
 }
