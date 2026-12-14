@@ -63,7 +63,7 @@
         setTimeout(() => prev.classList.remove('is-leaving'), 520);
         words[i].classList.add('is-active');
         fit();
-      }, 2300);
+      }, 1800);
     }
   }
 
@@ -337,8 +337,8 @@
   if (ticker) {
     const loops = Array.from(ticker.querySelectorAll('.tk-track')).map((track, i) => {
       const t = i % 2
-        ? gsap.fromTo(track, { xPercent: -50 }, { xPercent: 0, duration: 54, ease: 'none', repeat: -1, paused: true })
-        : gsap.fromTo(track, { xPercent: 0 }, { xPercent: -50, duration: 44, ease: 'none', repeat: -1, paused: true });
+        ? gsap.fromTo(track, { xPercent: -50 }, { xPercent: 0, duration: 18, ease: 'none', repeat: -1, paused: true })
+        : gsap.fromTo(track, { xPercent: 0 }, { xPercent: -50, duration: 25, ease: 'none', repeat: -1, paused: true });
       // start far into the repeat so a reversed (scrolling up) loop never runs out of room
       t.totalTime(t.duration() * 400);
       return t;

@@ -130,8 +130,18 @@ body {
   margin-bottom: 24px;
 }
 
+/* "Marketing&nbsp;Retainer" is one unbreakable run about 8.2x the font size
+   wide. Sized off the viewport alone it outgrew the 560px copy column on
+   wide screens and "Retainer" got clipped. So: keep the original viewport
+   size, but never let it pass 11.8% of the column (container units), with
+   a 2rem floor for the narrowest phones. The plain vw clamp is the fallback
+   for browsers without container units. */
+.startup-copy {
+  container-type: inline-size;
+}
 .startup-headline {
-  font-size: clamp(2.6rem, 4.8vw, 4.6rem);
+  font-size: clamp(2rem, 3.9vw, 3.75rem);
+  font-size: max(2rem, min(11.8cqi, clamp(2.6rem, 4.8vw, 4.6rem)));
   margin-bottom: 28px;
 }
 
@@ -184,6 +194,21 @@ body {
 
 .startup-copy {
   max-width: 560px;
+}
+
+/* ===================== Hero background (Spline) ===================== */
+/* The full-size Spline scene is GPU-bound: on a 1.5x display it held the
+   whole page near 24fps, so the trails crawled. Rendering it at half size
+   and scaling it back up quarters the pixels (measured about 50fps) and the
+   soft glowing trails look the same. Same rule covers /free-audit. */
+.hero-bg-iframe {
+  inset: auto;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 50%;
+  transform: scale(2);
+  transform-origin: 0 0;
 }
 
 /* ===================== Eyebrow tags ===================== */
@@ -585,11 +610,12 @@ body {
   width: max-content;
   will-change: transform;
 }
+/* Keep these durations in step with the GSAP loops in motion.js. */
 .tk-row-1 .tk-track {
-  animation: tk-left 44s linear infinite;
+  animation: tk-left 25s linear infinite;
 }
 .tk-row-2 .tk-track {
-  animation: tk-right 54s linear infinite;
+  animation: tk-right 18s linear infinite;
 }
 /* motion.js takes the rows over (scroll-velocity speed) and adds .tk-js */
 .ticker-bar.tk-js .tk-track {
@@ -1312,10 +1338,11 @@ body {
   }
 }
 @media (max-width: 600px) {
-  /* "Marketing&nbsp;Retainer" is one unbreakable run; at the 2.6rem floor it
-     was 5px wider than a 375px phone's column. */
+  /* First line is the phone fallback for browsers without container units;
+     the second repeats the rule up top so container units still win here. */
   .startup-headline {
-    font-size: clamp(2.1rem, 10vw, 2.6rem);
+    font-size: clamp(2rem, 9.6vw, 2.6rem);
+    font-size: max(2rem, min(11.8cqi, clamp(2.6rem, 4.8vw, 4.6rem)));
   }
   .what-i-do,
   .real-problem,
