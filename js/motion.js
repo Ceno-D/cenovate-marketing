@@ -7,9 +7,9 @@
 //   4. scroll-scrubbed word light-up on the Real Problem closing line
 //   5. cursor spotlight on the three service cards
 //   6. the three looping service visuals (search, reel edit, website build)
-//   7. brand layer (css/brand.css): gradient-aware word reveals, the two-row
-//      ticker, the "Get My Free Marketing Audit" buttons, both audit panels
-//      and the systems band
+//   7. brand layer (css/brand.css): gradient-aware word reveals, the
+//      "Get My Free Marketing Audit" buttons, the audit checklist, the sample
+//      audit panel and the systems band
 //
 // Every visual's default CSS is its finished state, so if GSAP fails to load
 // or the visitor prefers reduced motion, nothing is left hidden or half-drawn.
@@ -306,7 +306,7 @@
   function liveWhileVisible(el) {
     ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', toggleClass: 'is-live' });
   }
-  document.querySelectorAll('.hero, .btn-mega, .cta-pill, .audit-panel').forEach(liveWhileVisible);
+  document.querySelectorAll('.hero, .ticker-bar, .btn-mega, .cta-pill, .audit-panel').forEach(liveWhileVisible);
 
   // --- Mega CTA: the pill leans a few pixels toward the cursor ---
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -332,37 +332,7 @@
     });
   }
 
-  // --- Ticker: two rows, speed follows scroll velocity, direction follows scroll ---
-  const ticker = document.querySelector('.ticker-bar');
-  if (ticker) {
-    const loops = Array.from(ticker.querySelectorAll('.tk-track')).map((track, i) => {
-      const t = i % 2
-        ? gsap.fromTo(track, { xPercent: -50 }, { xPercent: 0, duration: 18, ease: 'none', repeat: -1, paused: true })
-        : gsap.fromTo(track, { xPercent: 0 }, { xPercent: -50, duration: 25, ease: 'none', repeat: -1, paused: true });
-      // start far into the repeat so a reversed (scrolling up) loop never runs out of room
-      t.totalTime(t.duration() * 400);
-      return t;
-    });
-    ticker.classList.add('tk-js');
-    const speed = { v: 1 };
-    const apply = () => loops.forEach((t) => t.timeScale(speed.v));
-    ScrollTrigger.create({
-      trigger: ticker,
-      start: 'top bottom',
-      end: 'bottom top',
-      onToggle: (self) => loops.forEach((t) => (self.isActive ? t.play() : t.pause())),
-      onUpdate: (self) => {
-        const dir = self.direction || 1;
-        const boost = Math.min(Math.abs(self.getVelocity()) / 220, 6);
-        gsap.killTweensOf(speed);
-        speed.v = (1 + boost) * dir;
-        apply();
-        gsap.to(speed, { v: dir, duration: 1.2, ease: 'power2.out', delay: 0.12, onUpdate: apply });
-      },
-    });
-  }
-
-  // --- Audit panel A: each check scans in, then ticks ---
+  // --- Audit checklist (The Real Problem): each check scans in, then ticks ---
   const scan = document.querySelector('.ap-scan');
   if (scan) {
     const rows = Array.from(scan.querySelectorAll('.ap-row'));
@@ -388,7 +358,7 @@
     });
   }
 
-  // --- Audit panel B: report window settles as it scrolls in, callouts pop ---
+  // --- Sample audit panel: report window settles as it scrolls in, callouts pop ---
   const report = document.querySelector('.ap-report');
   if (report) {
     const win = report.querySelector('.ap-report-window');

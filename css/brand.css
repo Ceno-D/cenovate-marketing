@@ -66,8 +66,7 @@ body {
 
 /* cream / tint sections */
 .section-title-dark,
-.startup-headline,
-.audit-panel-light .ap-title {
+.startup-headline {
   --title-grad: var(--grad-on-light);
   --serif-color: var(--color-green-deep);
 }
@@ -610,22 +609,22 @@ body {
   width: max-content;
   will-change: transform;
 }
-/* Keep these durations in step with the GSAP loops in motion.js. */
+/* One steady speed. The rows do not react to scrolling (Danny, 2026-12-16). */
 .tk-row-1 .tk-track {
-  animation: tk-left 25s linear infinite;
+  animation: tk-left 18.5s linear infinite;
 }
 .tk-row-2 .tk-track {
   animation: tk-right 18s linear infinite;
 }
-/* motion.js takes the rows over (scroll-velocity speed) and adds .tk-js */
-.ticker-bar.tk-js .tk-track {
-  animation: none;
-}
 
+/* A set is never narrower than the screen, or the loop shows a gap on very
+   wide monitors. */
 .tk-set {
   display: flex;
   align-items: center;
+  justify-content: space-around;
   flex-shrink: 0;
+  min-width: 100vw;
 }
 
 .tk-row-1 .tk-item {
@@ -715,17 +714,21 @@ body {
   line-height: 1.6;
 }
 
-/* --- A: light, "Find Out What's Costing You Customers." --- */
-.audit-panel-light {
-  background:
-    radial-gradient(60% 70% at 100% 0%, rgba(188, 208, 68, 0.22), rgba(188, 208, 68, 0) 70%),
-    radial-gradient(50% 60% at 0% 100%, rgba(125, 143, 46, 0.1), rgba(125, 143, 46, 0) 70%),
-    #ffffff;
-  border: 1px solid rgba(22, 24, 12, 0.07);
-  box-shadow: 0 34px 80px -36px rgba(22, 24, 12, 0.32);
+/* --- A: the audit checklist, inside The Real Problem --- */
+.real-problem .ap-scan {
+  max-width: 940px;
+  margin: 44px auto 0;
+  text-align: left;
+  box-shadow: 0 40px 90px -40px rgba(188, 208, 68, 0.5);
 }
-.audit-panel-light .ap-sub {
-  color: var(--color-ink-muted);
+@media (min-width: 901px) {
+  .real-problem .ap-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .real-problem .ap-row {
+    grid-template-columns: 30px minmax(0, 1fr) 56px 26px;
+  }
 }
 
 .ap-scan {
@@ -977,6 +980,11 @@ body {
   color: #ffffff;
   text-align: center;
   box-shadow: 0 44px 90px -44px rgba(22, 24, 12, 0.7);
+}
+/* It closes What I Do, so it lines up with the service grid above it. */
+.what-i-do .systems-band {
+  max-width: 1200px;
+  margin-top: 80px;
 }
 .systems-aurora {
   position: absolute;
@@ -1367,9 +1375,9 @@ body {
 .js-motion .audit-panel:not(.is-live) .ap-aurora,
 .js-motion .audit-panel:not(.is-live) .ap-scanline,
 .js-motion .audit-panel:not(.is-live) .ap-callout,
-.js-motion .audit-panel:not(.is-live) .ap-scan-dot,
 .js-motion .systems-band:not(.is-live) .st-glow,
 .js-motion .systems-band:not(.is-live) .st-glow .wr-inner,
+.js-motion .ticker-bar:not(.is-live) .tk-track,
 .js-motion .hero:not(.is-live) .hh-main {
   animation-play-state: paused;
 }
@@ -1554,6 +1562,9 @@ body {
   .ap-callout-2 { right: -2px; }
   .ap-callout-3 { bottom: 9%; left: 4%; }
 
+  .what-i-do .systems-band {
+    margin-top: 52px;
+  }
   .systems-band {
     border-radius: 24px;
   }
